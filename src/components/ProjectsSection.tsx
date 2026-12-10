@@ -16,6 +16,7 @@ const SPECIALTIES = [
   "Cloud",
   "Ciberseguridad",
   "DevSecOps",
+  "Go",
   "UI",
   "Sistemas distribuidos",
   "Proyectos académicos",
@@ -151,6 +152,7 @@ function ProjectCard({ proyecto, index }: { proyecto: Project; index: number }):
               <DetailList title="Seguridad" items={proyecto.security} />
               <DetailList title="Pruebas" items={proyecto.testing} />
               <DetailList title="CI/CD" items={proyecto.cicd} />
+              {proyecto.limitations?.length > 0 && <DetailList title="Limitaciones" items={proyecto.limitations} />}
               <DetailList title="Próximos pasos" items={proyecto.nextSteps} />
             </div>
           </div>
