@@ -397,6 +397,48 @@
       ]
     },
     {
+      "slug": "detection-engineering-lab",
+      "title": "Detection Engineering Lab",
+      "summary": "Laboratorio en Python que convierte eventos ficticios en alertas explicables. La demo permite comparar dos escenarios, filtrar por regla y revisar qué evidencia activó cada alerta.",
+      "featured": true,
+      "visible": true,
+      "categories": [
+        "Ciberseguridad"
+      ],
+      "status": "completed",
+      "origin": "personal",
+      "stack": [
+        "Python",
+        "JSONL",
+        "GitHub Actions"
+      ],
+      "architecture": "Procesamiento offline de eventos, reglas deterministas y explorador estático de resultados.",
+      "problem": "Una alerta por sí sola no explica qué eventos la activaron ni por dónde empezar a investigar.",
+      "solution": "Normalizar los eventos de ejemplo y relacionar cada alerta con su regla, su evidencia y una guía breve de triage.",
+      "technicalDecisions": [
+        "Separar los adaptadores de eventos, las reglas y la presentación de resultados.",
+        "Incluir la evidencia de cada detección en el resultado exportado."
+      ],
+      "security": [
+        "Usar solo ejemplos ficticios; la demo no recibe archivos ni se conecta a sistemas reales."
+      ],
+      "testing": [
+        "35 pruebas automatizadas en Python 3.11 y 3.12, con casos que activan y que no activan alertas.",
+        "El escenario principal muestra 16 eventos ficticios y 6 alertas."
+      ],
+      "cicd": [
+        "Validación del laboratorio y de su exportación estática en GitHub Actions."
+      ],
+      "learnings": [
+        "Distinguir un evento de una alerta y explicar por qué merece revisión."
+      ],
+      "limitations": [
+        "Laboratorio offline, no un SIEM en producción. El navegador muestra resultados ya generados."
+      ],
+      "nextSteps": [],
+      "demoUrl": "https://detection-lab-demo-0xstyx507.famouswallaby5.chatgpt.site/"
+    },
+    {
       "slug": "mi-portafolio",
       "title": "Mi Portafolio",
       "summary": "Portafolio publicado en GitHub Pages con tres perfiles profesionales, habilidades por perfil, tres CV descargables y cuatro casos de estudio con enlaces propios.",
