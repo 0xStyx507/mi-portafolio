@@ -9,7 +9,7 @@ import ExperienceSection from "../../../components/ExperienceSection";
 import ContactSection from "../../../components/ContactSection";
 import FooterSection from "../../../components/FooterSection";
 import SkillsSection from "../../../components/SkillsSection";
-import { PROFILE_PROJECT_SUMMARIES, PROFILES, type ProfileId } from "../content/profiles";
+import { PROFILE_ONLY_PROJECTS, PROFILE_PROJECT_SUMMARIES, PROFILES, type ProfileId } from "../content/profiles";
 import type { PortfolioData } from "../model/types";
 
 export default function PortfolioPage({
@@ -27,7 +27,10 @@ export default function PortfolioPage({
   const slugs: readonly string[] | null = profile.projects;
   const summaries = PROFILE_PROJECT_SUMMARIES[profileId];
   const projects = data.proyectos
-    .filter((project) => !slugs || slugs.includes(project.slug))
+    .filter((project) => {
+      const onlyProfile = PROFILE_ONLY_PROJECTS[project.slug];
+      return (!onlyProfile || onlyProfile === profileId) && (!slugs || slugs.includes(project.slug));
+    })
     .map((project) => ({ ...project, summary: summaries[project.slug] ?? project.summary }));
 
   return (

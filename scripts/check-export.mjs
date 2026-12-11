@@ -18,15 +18,26 @@ for (const cv of ["full-stack", "cloud", "ciberseguridad"]) {
 }
 console.log("Rutas de los perfiles, ficha de banca y tres CV públicos verificados.");
 
-for (const slug of ["secure-service-desk", "developer-community-platform", "real-time-operations-center", "digital-banking-platform"]) {
+const detectionSlug = "detection-engineering-lab";
+const detectionDemo = "https://detection-lab-demo-0xstyx507.famouswallaby5.chatgpt.site/";
+const detection = data.proyectos.find(({ slug }) => slug === detectionSlug);
+assert.equal(detection?.demoUrl, detectionDemo);
+assert.equal(detection?.repositoryUrl, undefined);
+assert.equal(detection?.documentationUrl, undefined);
+
+for (const slug of ["secure-service-desk", "developer-community-platform", "real-time-operations-center", "digital-banking-platform", detectionSlug]) {
   const html = await artifact(`proyectos/${slug}/index.html`);
   assert.ok(html.includes("Qué validé") && html.includes("Qué puedes probar"), `Caso incompleto: ${slug}`);
+  if (slug === detectionSlug) {
+    assert.ok(html.includes(`href="${detectionDemo}"`) && html.includes("datos ficticios"));
+    assert.ok(!html.includes("Ver repositorio público") && !html.includes("Ver evidencia en GitHub Actions"));
+  }
   if (slug === "digital-banking-platform") {
     assert.ok(!html.includes("github.com/0xStyx507/digital-banking-platform") && !/hypernova/i.test(html.toString()));
     assert.ok(!html.includes("Abrir demo simulada") && !html.includes("Ver repositorio público"));
   }
 }
-console.log("Cuatro casos de estudio estáticos verificados.");
+console.log("Cinco casos de estudio estáticos verificados.");
 
 const skillCoverage = {
   "full-stack": [
@@ -71,6 +82,11 @@ for (const [route, profile, title] of [
   assert.ok(!text.includes("Fortalezas · ") && !text.includes("resumen-tecnico"), `Bloque redundante: ${route}`);
   assert.ok(text.indexOf('id="skills"') > 0 && text.indexOf('id="skills"') < text.indexOf('id="proyectos"'), `Orden incorrecto: ${route}`);
   if (profile === "Ciberseguridad") assert.ok(text.includes("Real-Time Operations Center"), "Falta el caso de tiempo real en Ciberseguridad");
+  assert.equal(text.includes("Detection Engineering Lab"), profile === "Ciberseguridad");
+  if (profile === "Ciberseguridad") {
+    assert.ok(text.includes(`href="${detectionDemo}"`));
+    assert.ok(text.includes(`href="/mi-portafolio/proyectos/${detectionSlug}/"`) || text.includes(`href="/proyectos/${detectionSlug}/"`));
+  }
   if (profile === "Full Stack") assert.ok(text.includes("ColegioAdmin"), "Falta ColegioAdmin en el catálogo");
   assert.ok(!text.includes("Error al cargar datos") && !text.includes("Cargando..."), `Estado de carga exportado: ${route}`);
 }

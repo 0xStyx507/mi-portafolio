@@ -23,12 +23,16 @@ export const PROFILES = {
     cv: "ciberseguridad.pdf",
     title: "Analista de Ciberseguridad y Monitoreo",
     summary: "Trabajo en monitoreo y seguridad aplicada. Uso mi base de desarrollo para entender el flujo de una aplicación, validar controles y analizar evidencias sin perder el contexto operativo.",
-    projectContext: "Controles verificables: MFA, permisos, auditoría y validación de dependencias.",
-    projects: ["secure-service-desk", "real-time-operations-center", "digital-banking-platform"],
+    projectContext: "Detección y triage con datos ficticios, además de controles verificables de acceso y auditoría.",
+    projects: ["secure-service-desk", "real-time-operations-center", "digital-banking-platform", "detection-engineering-lab"],
   },
 } as const;
 
 export type ProfileId = keyof typeof PROFILES;
+
+export const PROFILE_ONLY_PROJECTS: Readonly<Partial<Record<string, ProfileId>>> = {
+  "detection-engineering-lab": "ciberseguridad",
+};
 
 export const PROFILE_PROJECT_SUMMARIES: Record<ProfileId, Readonly<Partial<Record<string, string>>>> = {
   "full-stack": {},

@@ -34,6 +34,12 @@ export const PROJECT_CASES: Readonly<Partial<Record<string, ProjectCase>>> = {
     verified: "La prueba web se ejecutó en Chromium sobre Compose. Una prueba separada en un emulador Android comprobó el reintento tras reiniciar el proceso; no fue un recorrido visual de la app.",
     demoNote: "No hay demo pública ni se comparte el código. El caso se validó solo con datos ficticios, sin dinero real ni operación en producción.",
   },
+  "detection-engineering-lab": {
+    contribution: "Construí un laboratorio offline en Python que aplica seis reglas de detección y conserva los eventos que motivan cada alerta. El reporte incluye qué revisar primero.",
+    flow: ["Elige un escenario de datos ficticios.", "Filtra las alertas por regla y abre una para ver los eventos que la activaron.", "Examina la evidencia y la guía de revisión antes de sacar conclusiones."],
+    verified: "35 pruebas automatizadas en Python 3.11 y 3.12. El escenario principal reúne 16 eventos y 6 alertas; el escenario alternativo muestra 10 eventos y 3 alertas.",
+    demoNote: "Puedes explorar resultados ya generados con datos ficticios, sin iniciar sesión. La demo no ejecuta reglas nuevas ni ingiere registros de un SIEM.",
+  },
 };
 
 export function projectCaseHref(slug: string): string | null {
