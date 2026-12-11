@@ -17,3 +17,13 @@ for (const cv of ["full-stack", "cloud", "ciberseguridad"]) {
   assert.equal((await artifact(`cv/${cv}.pdf`)).subarray(0, 5).toString(), "%PDF-", `CV inválido: ${cv}`);
 }
 console.log("Rutas de los perfiles, ficha de banca y tres CV públicos verificados.");
+
+for (const slug of ["secure-service-desk", "developer-community-platform", "real-time-operations-center", "digital-banking-platform"]) {
+  const html = await artifact(`proyectos/${slug}/index.html`);
+  assert.ok(html.includes("Qué validé") && html.includes("Qué puedes probar"), `Caso incompleto: ${slug}`);
+  if (slug === "digital-banking-platform") {
+    assert.ok(!html.includes("github.com/0xStyx507/digital-banking-platform") && !/hypernova/i.test(html.toString()));
+    assert.ok(!html.includes("Abrir demo simulada") && !html.includes("Ver repositorio público"));
+  }
+}
+console.log("Cuatro casos de estudio estáticos verificados.");

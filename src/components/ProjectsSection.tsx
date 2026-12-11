@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import { projectCaseHref } from "../features/portfolio/content/projectCases";
 import { SlidersHorizontal, X } from "lucide-react";
 import { Card, CardContent } from "./ui/Card";
 import { TEXTS } from "../features/portfolio/content/copy";
@@ -86,6 +88,7 @@ function DetailList({ title, items }: { title: string; items: string[] }): React
 }
 
 function ProjectCard({ proyecto, index }: { proyecto: Project; index: number }): React.ReactElement {
+  const caseHref = proyecto.featured ? projectCaseHref(proyecto.slug) : null;
   const projectSpecialties = proyecto.categories.filter((category) => SPECIALTY_SET.has(category));
 
   return (
@@ -159,6 +162,11 @@ function ProjectCard({ proyecto, index }: { proyecto: Project; index: number }):
         </details>
 
         <div className="flex flex-wrap gap-3">
+          {caseHref && (
+            <Link href={caseHref} aria-label={`Ver caso de ${proyecto.title}`} className="inline-flex items-center justify-center border-2 border-border bg-background px-5 py-3 text-sm font-bold uppercase tracking-[0.16em] text-primary hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2">
+              Ver caso de estudio
+            </Link>
+          )}
           {proyecto.repositoryUrl && (
             <a
               href={proyecto.repositoryUrl}
