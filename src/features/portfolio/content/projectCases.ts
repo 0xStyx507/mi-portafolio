@@ -32,7 +32,7 @@ export const PROJECT_CASES: Readonly<Partial<Record<string, ProjectCase>>> = {
     contribution: "Construí una simulación de banca con API en Go, clientes web y móvil, MFA y una clave estable para reintentar transferencias sin duplicar movimientos.",
     flow: ["Una cuenta ficticia inicia una transferencia de USD 2.50.", "El cliente pierde la respuesta y vuelve a enviar la misma operación.", "El ledger registra un solo débito y un solo crédito."],
     verified: "La prueba web se ejecutó en Chromium sobre Compose. Una prueba separada en un emulador Android comprobó el reintento tras reiniciar el proceso; no fue un recorrido visual de la app.",
-    demoNote: "No hay demo pública ni se comparte el código. El caso se validó solo con datos ficticios, sin dinero real ni operación en producción.",
+    demoNote: "Puedes ejecutar la versión pública en local: usa Go, JavaScript y datos ficticios en memoria para probar una transferencia y repetirla con la misma clave. No incluye MFA, TigerBeetle ni cliente móvil. No hay demo alojada.",
   },
   "detection-engineering-lab": {
     contribution: "Construí un laboratorio offline en Python que aplica seis reglas de detección y conserva los eventos que motivan cada alerta. El reporte incluye qué revisar primero.",

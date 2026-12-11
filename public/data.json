@@ -340,7 +340,7 @@
     {
       "slug": "digital-banking-platform",
       "title": "Digital Banking Platform",
-      "summary": "Simulación bancaria con Go, web y móvil. Se probaron MFA y reintentos de transferencias ficticias sin duplicar movimientos en Chromium y mediante una prueba del cliente en un emulador Android. El repositorio es privado y no hay demo pública.",
+      "summary": "Simulación bancaria con Go, web y móvil. Se probaron MFA y reintentos de transferencias ficticias sin duplicar movimientos en Chromium y mediante una prueba del cliente en un emulador Android. La versión pública en Go y JavaScript reproduce transferencias e idempotencia de forma local, sin dinero real.",
       "featured": true,
       "visible": true,
       "categories": [
@@ -389,12 +389,13 @@
         "Diseñar reintentos sin duplicar operaciones y verificar el resultado en ambos lados del movimiento."
       ],
       "limitations": [
-        "Repositorio privado; no se comparte código fuente ni hay demo pública.",
+        "El repositorio público es una implementación independiente con datos ficticios y almacenamiento en memoria. No incluye MFA, TigerBeetle ni un cliente móvil. No hay demo alojada.",
         "No validado en producción ni probado con dinero real."
       ],
       "nextSteps": [
         "Validar el recorrido visual móvil y definir los requisitos de un entorno de producción."
-      ]
+      ],
+      "repositoryUrl": "https://github.com/0xStyx507/digital-banking-platform-public"
     },
     {
       "slug": "detection-engineering-lab",
@@ -436,12 +437,13 @@
         "Laboratorio offline, no un SIEM en producción. El navegador muestra resultados ya generados."
       ],
       "nextSteps": [],
+      "repositoryUrl": "https://github.com/0xStyx507/detection-engineering-lab-public",
       "demoUrl": "https://detection-lab-demo-0xstyx507.famouswallaby5.chatgpt.site/"
     },
     {
       "slug": "mi-portafolio",
       "title": "Mi Portafolio",
-      "summary": "Portafolio publicado en GitHub Pages con tres perfiles profesionales, habilidades por perfil, tres CV descargables y cuatro casos de estudio con enlaces propios.",
+      "summary": "Portafolio publicado en GitHub Pages con tres perfiles profesionales, habilidades por perfil, tres CV descargables y cinco casos de estudio con enlaces propios.",
       "featured": true,
       "categories": ["Full Stack", "Frontend"],
       "status": "completed",
