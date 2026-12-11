@@ -63,16 +63,16 @@ export default function AboutSection({ profileId, fortalezas, enlaces, id = "abo
                     </aside>
                 </div>
 
-                <div className="border-t-2 border-border/60 pt-8 md:pt-10">
+                <section aria-labelledby="resumen-tecnico" className="border-t-2 border-border/60 pt-8 md:pt-10">
                     <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                            <p className="text-sm font-bold uppercase tracking-[0.2em] text-secondary">Technical profile</p>
-                            <h3 className="mt-2 text-3xl font-bold text-foreground md:text-4xl">Señales de madurez técnica</h3>
+                            <p className="text-sm font-bold uppercase tracking-[0.2em] text-secondary">Perfil técnico</p>
+                            <h3 id="resumen-tecnico" className="mt-2 text-3xl font-bold text-foreground md:text-4xl">Fortalezas · {profile.label}</h3>
                         </div>
-                        <p className="max-w-md text-base leading-7 text-muted-foreground">Áreas que resumen el tipo de problemas y soluciones que forman parte del perfil.</p>
+                        <p className="max-w-md text-base leading-7 text-muted-foreground">Cuatro fortalezas respaldadas por los proyectos y la experiencia de este perfil.</p>
                     </div>
 
-                    <div className="grid gap-4 lg:grid-cols-2 2xl:grid-cols-4">
+                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                         {fortalezas.map((fortaleza, index) => (
                             <article key={fortaleza.titulo} className="border border-border bg-background/70 p-5">
                                 <p className="text-xl font-bold text-primary">
@@ -83,7 +83,7 @@ export default function AboutSection({ profileId, fortalezas, enlaces, id = "abo
                             </article>
                         ))}
                     </div>
-                </div>
+                </section>
             </div>
         </section>
     );

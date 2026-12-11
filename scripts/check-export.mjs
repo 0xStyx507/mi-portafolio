@@ -57,3 +57,11 @@ for (const [profile, expected] of Object.entries(skillCoverage)) {
   for (const title of expected) assert.ok(titles.has(title), `Falta "${title}" en ${profile}`);
 }
 console.log("Habilidades distintas por perfil verificadas.");
+
+const firstStrength = {"full-stack": "Flujos de punta a punta", cloud: "Entrega reproducible", ciberseguridad: "Identidad y permisos"};
+for (const [profile, title] of Object.entries(firstStrength)) {
+  assert.equal(data.fortalezas?.[profile]?.length, 4, `Resumen incompleto: ${profile}`);
+  assert.equal(data.fortalezas[profile][0]?.titulo, title);
+}
+assert.ok(data.proyectos.find(({ slug }) => slug === "mi-portafolio")?.summary.includes("publicado en GitHub Pages"));
+console.log("Resumen técnico y estado publicado del catálogo verificados.");

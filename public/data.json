@@ -1,28 +1,74 @@
 {
   "nombre": "Abdiel Bernal",
   "descripcion": "Este portfolio reúne proyectos y experiencia práctica en desarrollo web, validación de APIs, documentación técnica y seguridad aplicada.",
-  "fortalezas": [
-    {
-      "titulo": "Backend y APIs",
-      "enfoque": "Servicios, lógica de negocio y validación",
-      "descripcion": "Construcción y mantenimiento de servicios backend, APIs REST, validaciones, manejo de errores y documentación técnica."
-    },
-    {
-      "titulo": "Fullstack y UI",
-      "enfoque": "Interfaces reutilizables y adaptables",
-      "descripcion": "Desarrollo de interfaces web con componentes reutilizables, estructura clara y experiencia visual adaptable."
-    },
-    {
-      "titulo": "AWS y cloud",
-      "enfoque": "Despliegue, entornos y observabilidad",
-      "descripcion": "Familiaridad con servicios cloud, despliegue de aplicaciones, revisión de logs y configuración básica de entornos."
-    },
-    {
-      "titulo": "Seguridad aplicada",
-      "enfoque": "APIs, accesos y revisión de riesgos",
-      "descripcion": "Revisión de APIs, buenas prácticas de seguridad, análisis de hallazgos y documentación técnica de riesgos."
-    }
-  ],
+  "fortalezas": {
+    "full-stack": [
+      {
+        "titulo": "Flujos de punta a punta",
+        "enfoque": "De la interfaz a la persistencia",
+        "descripcion": "Pantallas, APIs y reglas de negocio que se prueban como un recorrido completo, no solo como endpoints aislados."
+      },
+      {
+        "titulo": "Diseño del dominio",
+        "enfoque": "DDD, POO y arquitectura modular",
+        "descripcion": "Separación de responsabilidades para que los permisos, las transiciones y los reintentos sean verificables."
+      },
+      {
+        "titulo": "Persistencia y tiempo real",
+        "enfoque": "Datos, eventos y recuperación",
+        "descripcion": "Migraciones, caché e historial persistente; recuperación de operaciones sin duplicar efectos."
+      },
+      {
+        "titulo": "Calidad y seguridad",
+        "enfoque": "Controles en cada flujo",
+        "descripcion": "Pruebas con roles y sesiones distintos, y verificación de errores de conexión o autorización."
+      }
+    ],
+    "cloud": [
+      {
+        "titulo": "Entrega reproducible",
+        "enfoque": "Contenedores y CI/CD",
+        "descripcion": "Construcción, pruebas y publicación desde pipelines; entornos de prueba con configuración y servicios aislados."
+      },
+      {
+        "titulo": "Operación y recuperación",
+        "enfoque": "Despliegues, salud y rollback",
+        "descripcion": "Comprobaciones antes y después de cada cambio y procedimientos de recuperación sin eliminar datos."
+      },
+      {
+        "titulo": "Observabilidad",
+        "enfoque": "Métricas, logs y trazas",
+        "descripcion": "Instrumentación y diagnóstico de flujos HTTP y en tiempo real en entornos controlados."
+      },
+      {
+        "titulo": "Infraestructura como código",
+        "enfoque": "Terraform y laboratorios",
+        "descripcion": "Valido configuración e integraciones compatibles con AWS. Las pruebas locales no equivalen a un despliegue en AWS."
+      }
+    ],
+    "ciberseguridad": [
+      {
+        "titulo": "Identidad y permisos",
+        "enfoque": "MFA, sesiones y autorización",
+        "descripcion": "Controles al autenticarse y al acceder a cada recurso; pruebas de lo que cada rol puede o no hacer."
+      },
+      {
+        "titulo": "Seguridad de aplicaciones",
+        "enfoque": "Protección de datos y operaciones",
+        "descripcion": "Validación de entradas, datos ficticios en pruebas y confirmación explícita de acciones sensibles."
+      },
+      {
+        "titulo": "Monitoreo y trazabilidad",
+        "enfoque": "Eventos, auditoría y triage",
+        "descripcion": "Revisión de logs con el contexto de la aplicación, trazabilidad de acciones críticas y documentación de hallazgos."
+      },
+      {
+        "titulo": "Validación de controles",
+        "enfoque": "Pruebas negativas y DevSecOps",
+        "descripcion": "Pruebas de permisos y autenticación, revisión de dependencias e imágenes y verificación de correcciones en CI."
+      }
+    ]
+  },
   "enlaces": [
     { "label": "GitHub", "url": "https://github.com/0xStyx507" },
     { "label": "Correo", "url": "mailto:2apty507@gmail.com" },
@@ -291,7 +337,7 @@
     {
       "slug": "secure-service-desk",
       "title": "Secure Service Desk",
-      "summary": "Desarrollé el flujo web para crear tickets, comentar y cambiar su estado. La demo pública simula el recorrido con datos ficticios; el flujo real se validó aparte con usuarios y roles de prueba.",
+      "summary": "MVP de mesa de ayuda con tickets, comentarios y notas internas según el rol. El flujo real desde el login hasta el cierre se probó en Chromium; la demo pública usa datos ficticios.",
       "featured": true,
       "categories": ["Full Stack", "Backend", "Ciberseguridad", "DevSecOps", "Cloud"],
       "status": "in-development",
@@ -304,7 +350,7 @@
       "technicalDecisions": ["TypeScript estricto", "JWT RS256 con refresh HttpOnly", "MCP con flujo prepare → confirm/cancel", "Nginx como reverse proxy"],
       "security": ["RBAC y autorización por recurso", "CSRF, MFA TOTP y step-up", "Validación de adjuntos JPEG/PNG", "Auditoría, Trivy, Dependabot y OWASP ZAP report-only"],
       "testing": ["Lint, typecheck y cobertura", "Pruebas de API, web e integración con MongoDB y Redis reales en CI", "Smoke local S3/SQS con Floci"],
-      "cicd": ["Docker Compose", "GitHub Actions", "Trivy", "Dependabot"],
+      "cicd": ["GitHub Actions: build y validación del recorrido real con Compose","GitHub Pages para la demo simulada","Escaneo con Trivy y Dependabot"],
       "learnings": ["Diseño de servicios seguros", "Procesamiento con colas", "Separación entre persistencia principal y cache"],
       "limitations": ["MVP monoinquilino", "Demo pública simulada, sin backend", "ZAP genera reportes; sus hallazgos no bloquean el CI", "AWS real no desplegado ni validado"],
       "nextSteps": ["Validar adaptadores en un entorno AWS de desarrollo", "Revisar los hallazgos de ZAP antes de convertirlos en un control bloqueante"],
@@ -314,7 +360,7 @@
     {
       "slug": "developer-community-platform",
       "title": "Developer Community Platform",
-      "summary": "Construí el flujo de publicaciones y respuestas que conecta Next.js con Spring Boot y PostgreSQL. La demo pública es una simulación; las pruebas de integración confirmaron que una respuesta persistía para otros lectores.",
+      "summary": "MVP de comunidad técnica: un autor publica, un lector responde y un invitado lee la respuesta persistida sin editar el hilo. Probado en Chromium con sesiones separadas y PostgreSQL; la demo pública simula los roles.",
       "featured": true,
       "categories": ["Full Stack", "Backend", "DevSecOps"],
       "status": "in-development",
@@ -337,7 +383,7 @@
     {
       "slug": "real-time-operations-center",
       "title": "Real-Time Operations Center",
-      "summary": "Relay Chat es el MVP: dos clientes intercambian mensajes en tiempo real y recuperan el historial tras un corte. La demo pública simula la reconexión; el comportamiento real se validó por separado con el stack Go y Next.js.",
+      "summary": "Relay Chat es el MVP en Go y Next.js. Dos usuarios se autentican, conversan y recuperan el historial tras un corte sin duplicar mensajes. El flujo real se probó aparte de la demo simulada.",
       "featured": true,
       "categories": ["Full Stack", "Backend", "Go", "Sistemas distribuidos", "DevSecOps"],
       "status": "in-development",
@@ -360,7 +406,7 @@
     {
       "slug": "digital-banking-platform",
       "title": "Digital Banking Platform",
-      "summary": "Simulación de banca digital con datos ficticios. Construí un flujo web y móvil con MFA y transferencias que pueden reintentarse sin duplicar el movimiento. No es un producto en producción.",
+      "summary": "Simulación bancaria con Go, web y móvil. Se probaron MFA y reintentos de transferencias ficticias sin duplicar movimientos en Chromium y mediante una prueba del cliente en un emulador Android. El repositorio es privado y no hay demo pública.",
       "featured": true,
       "visible": true,
       "categories": [
@@ -419,23 +465,23 @@
     {
       "slug": "mi-portafolio",
       "title": "Mi Portafolio",
-      "summary": "Catálogo técnico construido con Next.js, React, TypeScript y Tailwind CSS, con contenido editable desde JSON y filtros por especialidad y estado.",
+      "summary": "Portafolio publicado en GitHub Pages con tres perfiles profesionales, habilidades por perfil, tres CV descargables y cuatro casos de estudio con enlaces propios.",
       "featured": true,
       "categories": ["Full Stack", "Frontend"],
       "status": "completed",
       "origin": "personal",
       "stack": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "next-themes", "pnpm"],
-      "architecture": "App Router con arquitectura modular orientada a features",
+      "architecture": "Next.js con export estático; contenido validado desde JSON y componentes reutilizables.",
       "patterns": ["Feature-based architecture", "Data service", "Runtime validation"],
       "problem": "Presentar proyectos y decisiones técnicas en un catálogo escalable, no en una lista fija de repositorios.",
       "solution": "Separar el contenido de la UI, validar el JSON antes de renderizar y ofrecer clasificación por especialidad, origen y estado.",
-      "technicalDecisions": ["Target ES2022", "Next.js App Router", "JSON como fuente editable", "Componentes accesibles y responsive"],
+      "technicalDecisions": ["Rutas individuales para cada perfil profesional","Selector de perfil independiente de la apariencia","Casos de estudio con rutas y enlaces propios"],
       "security": ["No almacenar secretos", "Validar la forma de los datos antes de renderizar", "Enlaces externos con noopener"],
-      "testing": ["ESLint", "Build de producción", "Revisión manual de filtros, navegación y estados de carga"],
-      "cicd": ["GitHub", "pnpm", "Despliegue estático preparado"],
+      "testing": ["Validación del export estático: perfiles, CV, habilidades y fichas","Navegación y descargas verificadas con Chromium en móvil y escritorio","Rutas y PDF comprobados en GitHub Pages"],
+      "cicd": ["GitHub Actions: lint, tipos, build y comprobación del export","GitHub Pages: despliegue estático publicado"],
       "learnings": ["Desacoplamiento entre contenido y presentación", "Diseño UI retro-técnico", "Refactor con TypeScript estricto"],
-      "limitations": ["Las capturas y diagramas aún no están integrados", "No hay suite E2E en el repositorio"],
-      "nextSteps": ["Incorporar pruebas automatizadas", "Agregar capturas reales por proyecto", "Publicar una demo estable"],
+      "limitations": ["Catálogo estático, sin servicios backend propios","Las demos externas son simuladas donde se indica"],
+      "nextSteps": [],
       "repositoryUrl": "https://github.com/0xStyx507/mi-portafolio"
     },
     {

@@ -79,7 +79,7 @@ export interface Experience {
 export interface PortfolioData {
   nombre: string;
   descripcion: string;
-  fortalezas: TechnicalStrength[];
+  fortalezas: Record<ProfileId, TechnicalStrength[]>;
   enlaces: PortfolioLink[];
   proyectos: Project[];
   skills: Record<ProfileId, SkillGroup[]>;
