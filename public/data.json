@@ -28,44 +28,178 @@
     { "label": "Correo", "url": "mailto:2apty507@gmail.com" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/abdiel-bernal/" }
   ],
-  "skills": [
-    {
-      "titulo": "Backend Development",
-      "enfoque": "APIs, lógica de negocio y servicios",
-      "descripcion": "Construcción y mantenimiento de servicios backend, APIs REST, validaciones, manejo de errores y documentación técnica.",
-      "herramientas": ["Node.js", "Nest.js", "Java", "Spring Boot", "APIs REST", "JWT", "Mongoose", "Go"]
-    },
-    {
-      "titulo": "Frontend & UI",
-      "enfoque": "Interfaces modernas y mantenibles",
-      "descripcion": "Desarrollo de interfaces web con componentes reutilizables, estructura clara y experiencia visual adaptable.",
-      "herramientas": ["Next.js", "React", "TypeScript", "Tailwind CSS", "HTML", "CSS", "JavaScript"]
-    },
-    {
-      "titulo": "Cloud & Deploy",
-      "enfoque": "Fundamentos cloud y despliegue",
-      "descripcion": "Familiaridad con servicios cloud, despliegue de aplicaciones, revisión de logs y configuración básica de entornos.",
-      "herramientas": ["AWS", "EC2", "S3", "Lambda", "API Gateway", "CloudWatch", "Vercel"]
-    },
-    {
-      "titulo": "Security Applied",
-      "enfoque": "Seguridad aplicada al desarrollo",
-      "descripcion": "Revisión de APIs, buenas prácticas de seguridad, análisis de hallazgos y documentación técnica de riesgos.",
-      "herramientas": ["OWASP Top 10", "SonarQube", "API Security", "Access Control", "Secure Coding", "Kali Linux"]
-    },
-    {
-      "titulo": "DevOps Foundations",
-      "enfoque": "Automatización y ciclo de entrega",
-      "descripcion": "Bases de automatización, control de versiones, contenedores, pipelines y validaciones en el ciclo de desarrollo.",
-      "herramientas": ["Git", "GitHub", "GitHub Actions", "Docker", "CI/CD", "Environment Variables", "Logs"]
-    },
-    {
-      "titulo": "Databases & Tools",
-      "enfoque": "Persistencia y herramientas de trabajo",
-      "descripcion": "Manejo de bases de datos relacionales y NoSQL, herramientas de desarrollo y soporte al flujo técnico diario.",
-      "herramientas": ["MongoDB", "MySQL", "PostgreSQL", "Firebase", "Supabase", "Postman", "VS Code"]
-    }
-  ],
+  "skills": {
+    "full-stack": [
+      {
+        "titulo": "Integración de APIs",
+        "enfoque": "Contratos y flujos de punta a punta",
+        "descripcion": "Conecto interfaces web y servicios mediante APIs REST. Defino contratos, valido datos y manejo autenticación, errores y pruebas de integración.",
+        "herramientas": [
+          "REST",
+          "OpenAPI / Swagger",
+          "Postman",
+          "APIs autenticadas"
+        ]
+      },
+      {
+        "titulo": "Modelado de dominio (DDD)",
+        "enfoque": "Reglas de negocio y módulos",
+        "descripcion": "Aplico principios de diseño guiado por el dominio para separar identidad, tickets y operaciones. Por ejemplo, las reglas de acceso a un ticket no se mezclan con su flujo de estados.",
+        "herramientas": [
+          "DDD",
+          "Dominios",
+          "Reglas de negocio",
+          "Arquitectura modular"
+        ]
+      },
+      {
+        "titulo": "Programación orientada a objetos (POO)",
+        "enfoque": "Diseño mantenible",
+        "descripcion": "Uso clases, interfaces y encapsulación para separar responsabilidades y facilitar pruebas. Java y Spring Boot son un ejemplo de este enfoque en mis proyectos.",
+        "herramientas": [
+          "Java",
+          "Spring Boot",
+          "Interfaces",
+          "Composición"
+        ]
+      },
+      {
+        "titulo": "Frontend y experiencia de usuario",
+        "enfoque": "Flujos conectados a datos",
+        "descripcion": "Construyo interfaces reutilizables con formularios, estados de carga y retroalimentación cuando una operación falla.",
+        "herramientas": [
+          "TypeScript",
+          "React",
+          "Next.js",
+          "Vite"
+        ]
+      },
+      {
+        "titulo": "Backend y persistencia",
+        "enfoque": "Servicios, consultas y consistencia",
+        "descripcion": "Construyo servicios con TypeScript, Java y Go. Integro almacenamiento relacional y documental y valido casos como reintentos sin duplicar movimientos.",
+        "herramientas": [
+          "NestJS",
+          "Go",
+          "PostgreSQL",
+          "MongoDB",
+          "Redis"
+        ]
+      },
+      {
+        "titulo": "Pruebas de extremo a extremo",
+        "enfoque": "Comportamiento verificable",
+        "descripcion": "Valido flujos reales de interfaz a API y persistencia, además de permisos entre roles y escenarios de recuperación.",
+        "herramientas": [
+          "Chromium",
+          "Playwright",
+          "Jest",
+          "GitHub Actions"
+        ]
+      }
+    ],
+    "cloud": [
+      {
+        "titulo": "Operación en AWS",
+        "enfoque": "Despliegues y estabilidad",
+        "descripcion": "Experiencia en despliegue y seguimiento de aplicaciones, verificación de salud y diagnóstico por logs y eventos.",
+        "herramientas": [
+          "ECS",
+          "ECR",
+          "CloudWatch",
+          "ALB"
+        ]
+      },
+      {
+        "titulo": "Contenedores y CI/CD",
+        "enfoque": "Entornos reproducibles",
+        "descripcion": "Automatizo compilación, pruebas y verificaciones de entrega. Uso Docker Compose para integrar servicios y repetir validaciones con datos de prueba.",
+        "herramientas": [
+          "Docker",
+          "Docker Compose",
+          "GitHub Actions"
+        ]
+      },
+      {
+        "titulo": "Automatización operativa",
+        "enfoque": "Validación y recuperación",
+        "descripcion": "Automatizo tareas de despliegue, verificaciones previas y posteriores al cambio y documentación de procedimientos de rollback.",
+        "herramientas": [
+          "AWS CLI",
+          "PowerShell",
+          "Health checks",
+          "Rollback"
+        ]
+      },
+      {
+        "titulo": "Infraestructura como código",
+        "enfoque": "Práctica y validación",
+        "descripcion": "Valido configuraciones con Terraform y pruebo integraciones S3/SQS en local con Floci; esas pruebas no son un despliegue en AWS.",
+        "herramientas": [
+          "Terraform",
+          "Floci",
+          "S3",
+          "SQS"
+        ]
+      },
+      {
+        "titulo": "Seguridad en la entrega",
+        "enfoque": "Controles dentro del pipeline",
+        "descripcion": "Uso análisis de dependencias y contenedores para detectar riesgos antes de una liberación.",
+        "herramientas": [
+          "Trivy",
+          "Dependabot",
+          "CI/CD"
+        ]
+      }
+    ],
+    "ciberseguridad": [
+      {
+        "titulo": "Monitoreo y análisis de eventos",
+        "enfoque": "Investigación y triage",
+        "descripcion": "Reviso logs, eventos de aplicaciones e incidencias. Busco evidencia, identifico qué requiere escalamiento y documento hallazgos.",
+        "herramientas": [
+          "Análisis de logs",
+          "CloudWatch",
+          "Triage",
+          "Documentación"
+        ]
+      },
+      {
+        "titulo": "Seguridad de aplicaciones y APIs",
+        "enfoque": "Validación de controles",
+        "descripcion": "Reviso autenticación, validación de entradas, sesiones y acceso a recursos desde la interfaz hasta la API.",
+        "herramientas": [
+          "OWASP",
+          "Postman",
+          "JWT",
+          "Seguridad REST"
+        ]
+      },
+      {
+        "titulo": "Identidad y control de acceso",
+        "enfoque": "Permisos y trazabilidad",
+        "descripcion": "Valido MFA, autorización por rol y por recurso y separación entre comentarios públicos y notas internas.",
+        "herramientas": [
+          "MFA",
+          "RBAC",
+          "Autorización por recurso",
+          "Auditoría"
+        ]
+      },
+      {
+        "titulo": "Seguridad en CI/CD",
+        "enfoque": "Análisis y validación",
+        "descripcion": "Integro escaneo de dependencias y contenedores y reviso los resultados de pruebas dinámicas contra entornos de prueba.",
+        "herramientas": [
+          "Trivy",
+          "OWASP ZAP",
+          "Dependabot",
+          "GitHub Actions"
+        ]
+      }
+    ]
+  },
   "proyectos": [
     {
       "slug": "secure-service-desk",

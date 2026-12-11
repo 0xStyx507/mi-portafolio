@@ -1,3 +1,4 @@
+import { PROFILES } from "../content/profiles";
 import {
   PROJECT_ORIGINS,
   PROJECT_STATUSES,
@@ -108,7 +109,11 @@ export function validatePortfolioData(value: unknown): PortfolioData {
     throw new Error("Portfolio links are invalid");
   }
 
-  if (!Array.isArray(value.skills) || !value.skills.every(isSkillGroup)) {
+  const skills = value.skills;
+  if (!isRecord(skills) || !Object.keys(PROFILES).every((id) => {
+    const groups = skills[id];
+    return Array.isArray(groups) && groups.length > 0 && groups.every(isSkillGroup);
+  })) {
     throw new Error("Portfolio skills are invalid");
   }
 

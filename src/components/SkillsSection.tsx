@@ -4,28 +4,28 @@ import { SkillGroup } from "../features/portfolio/model/types";
 
 interface SkillsSectionProps {
     skills: SkillGroup[];
+    profileLabel: string;
     id?: string;
 }
 
 export default function SkillsSection({
     skills,
+    profileLabel,
     id = "skills",
 }: SkillsSectionProps): React.ReactElement {
     return (
-        <section id={id} className="px-4 py-10 md:px-8 md:py-12">
+        <section id={id} aria-labelledby={`${id}-heading`} className="px-4 py-10 md:px-8 md:py-12">
             <div className="mx-auto max-w-7xl">
                 <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                     <div className="max-w-3xl">
-                        <span className="section-label">Capability Matrix</span>
-                        <h2 className="title-display mt-4 text-4xl text-primary md:text-6xl">
-                            {TEXTS.SKILLS_TITLE}
+                        <span className="section-label">Habilidades por perfil</span>
+                        <h2 id={`${id}-heading`} className="title-display mt-4 text-4xl text-primary md:text-6xl">
+                            {TEXTS.SKILLS_TITLE} · {profileLabel}
                         </h2>
                     </div>
 
                     <p className="max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">
-                        Stack técnico organizado por áreas de trabajo, con foco en backend,
-                        cloud, seguridad aplicada y construcción de soluciones web
-                        mantenibles.
+                        Competencias y herramientas que aplico en el perfil {profileLabel}.
                     </p>
                 </div>
 
@@ -37,14 +37,14 @@ export default function SkillsSection({
                         >
                             <div className="mb-6 border-b border-border pb-5">
                                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.26em] text-secondary">
-                                    Focus {String(index + 1).padStart(2, "0")}
+                                    Área {String(index + 1).padStart(2, "0")}
                                 </p>
 
                                 <h3 className="mb-2 text-2xl font-semibold text-foreground">
                                     {group.titulo}
                                 </h3>
 
-                            <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent">
+                                <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent">
                                     {group.enfoque}
                                 </p>
                             </div>

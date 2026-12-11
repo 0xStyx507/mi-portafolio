@@ -27,3 +27,16 @@ for (const slug of ["secure-service-desk", "developer-community-platform", "real
   }
 }
 console.log("Cuatro casos de estudio estáticos verificados.");
+
+const primarySkills = {
+  "full-stack": ["Integración de APIs", "Modelado de dominio (DDD)", "Programación orientada a objetos (POO)"],
+  cloud: ["Operación en AWS", "Contenedores y CI/CD"],
+  ciberseguridad: ["Monitoreo y análisis de eventos", "Seguridad de aplicaciones y APIs"],
+};
+for (const [profile, expected] of Object.entries(primarySkills)) {
+  const groups = data.skills?.[profile];
+  assert.ok(Array.isArray(groups), `Faltan habilidades de ${profile}`);
+  assert.deepEqual(groups.slice(0, expected.length).map(({ titulo }) => titulo), expected);
+  assert.equal(new Set(groups.map(({ titulo }) => titulo)).size, groups.length);
+}
+console.log("Habilidades distintas por perfil verificadas.");
