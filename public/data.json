@@ -1,74 +1,6 @@
 {
   "nombre": "Abdiel Bernal",
   "descripcion": "Este portfolio reúne proyectos y experiencia práctica en desarrollo web, validación de APIs, documentación técnica y seguridad aplicada.",
-  "fortalezas": {
-    "full-stack": [
-      {
-        "titulo": "Flujos de punta a punta",
-        "enfoque": "De la interfaz a la persistencia",
-        "descripcion": "Pantallas, APIs y reglas de negocio que se prueban como un recorrido completo, no solo como endpoints aislados."
-      },
-      {
-        "titulo": "Diseño del dominio",
-        "enfoque": "DDD, POO y arquitectura modular",
-        "descripcion": "Separación de responsabilidades para que los permisos, las transiciones y los reintentos sean verificables."
-      },
-      {
-        "titulo": "Persistencia y tiempo real",
-        "enfoque": "Datos, eventos y recuperación",
-        "descripcion": "Migraciones, caché e historial persistente; recuperación de operaciones sin duplicar efectos."
-      },
-      {
-        "titulo": "Calidad y seguridad",
-        "enfoque": "Controles en cada flujo",
-        "descripcion": "Pruebas con roles y sesiones distintos, y verificación de errores de conexión o autorización."
-      }
-    ],
-    "cloud": [
-      {
-        "titulo": "Entrega reproducible",
-        "enfoque": "Contenedores y CI/CD",
-        "descripcion": "Construcción, pruebas y publicación desde pipelines; entornos de prueba con configuración y servicios aislados."
-      },
-      {
-        "titulo": "Operación y recuperación",
-        "enfoque": "Despliegues, salud y rollback",
-        "descripcion": "Comprobaciones antes y después de cada cambio y procedimientos de recuperación sin eliminar datos."
-      },
-      {
-        "titulo": "Observabilidad",
-        "enfoque": "Métricas, logs y trazas",
-        "descripcion": "Instrumentación y diagnóstico de flujos HTTP y en tiempo real en entornos controlados."
-      },
-      {
-        "titulo": "Infraestructura como código",
-        "enfoque": "Terraform y laboratorios",
-        "descripcion": "Valido configuración e integraciones compatibles con AWS. Las pruebas locales no equivalen a un despliegue en AWS."
-      }
-    ],
-    "ciberseguridad": [
-      {
-        "titulo": "Identidad y permisos",
-        "enfoque": "MFA, sesiones y autorización",
-        "descripcion": "Controles al autenticarse y al acceder a cada recurso; pruebas de lo que cada rol puede o no hacer."
-      },
-      {
-        "titulo": "Seguridad de aplicaciones",
-        "enfoque": "Protección de datos y operaciones",
-        "descripcion": "Validación de entradas, datos ficticios en pruebas y confirmación explícita de acciones sensibles."
-      },
-      {
-        "titulo": "Monitoreo y trazabilidad",
-        "enfoque": "Eventos, auditoría y triage",
-        "descripcion": "Revisión de logs con el contexto de la aplicación, trazabilidad de acciones críticas y documentación de hallazgos."
-      },
-      {
-        "titulo": "Validación de controles",
-        "enfoque": "Pruebas negativas y DevSecOps",
-        "descripcion": "Pruebas de permisos y autenticación, revisión de dependencias e imágenes y verificación de correcciones en CI."
-      }
-    ]
-  },
   "enlaces": [
     { "label": "GitHub", "url": "https://github.com/0xStyx507" },
     { "label": "Correo", "url": "mailto:2apty507@gmail.com" },
@@ -483,6 +415,55 @@
       "limitations": ["Catálogo estático, sin servicios backend propios","Las demos externas son simuladas donde se indica"],
       "nextSteps": [],
       "repositoryUrl": "https://github.com/0xStyx507/mi-portafolio"
+    },
+    {
+      "slug": "colegioadmin",
+      "title": "ColegioAdmin — Gestión escolar",
+      "summary": "Aplicación Java para registrar estudiantes y sus calificaciones. Integra formularios, controladores, servicios y persistencia relacional; es un antecedente, no el proyecto Academic Management Platform del plan.",
+      "featured": false,
+      "categories": [
+        "Full Stack",
+        "Backend",
+        "Proyectos académicos"
+      ],
+      "status": "academic",
+      "origin": "academic",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "Spring Data JPA",
+        "MySQL",
+        "FreeMarker",
+        "Tailwind CSS"
+      ],
+      "architecture": "Aplicación MVC con controladores, servicios, repositorios JPA y plantillas renderizadas en servidor.",
+      "problem": "Mantener en un solo lugar los datos de estudiantes y sus calificaciones.",
+      "solution": "Altas, consultas, edición y baja de registros con formularios web y relación de uno a muchos entre estudiante y notas.",
+      "technicalDecisions": [
+        "Separar controladores, servicios y persistencia",
+        "Representar la relación estudiante–calificaciones en JPA",
+        "Reutilizar un layout y formularios con FreeMarker"
+      ],
+      "security": [
+        "Validación básica de formularios; no se acredita un modelo de acceso por roles"
+      ],
+      "testing": [
+        "El repositorio contiene una prueba de arranque del contexto Spring; su ejecución no se verificó en este sprint"
+      ],
+      "cicd": [
+        "Proyecto Maven; sin despliegue ni pipeline verificados"
+      ],
+      "learnings": [
+        "Integración de formularios MVC con datos relacionales"
+      ],
+      "limitations": [
+        "No hay demo pública verificada",
+        "No equivale a Academic Management Platform del plan"
+      ],
+      "nextSteps": [
+        "Añadir pruebas de reglas de negocio e integración con una base desechable"
+      ],
+      "repositoryUrl": "https://github.com/0xStyx507/ColegioAdmin"
     },
     {
       "slug": "java-sockets-cliente-servidor",

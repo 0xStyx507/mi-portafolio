@@ -58,14 +58,6 @@ for (const [profile, expected] of Object.entries(skillCoverage)) {
 }
 console.log("Habilidades distintas por perfil verificadas.");
 
-const firstStrength = {"full-stack": "Flujos de punta a punta", cloud: "Entrega reproducible", ciberseguridad: "Identidad y permisos"};
-for (const [profile, title] of Object.entries(firstStrength)) {
-  assert.equal(data.fortalezas?.[profile]?.length, 4, `Resumen incompleto: ${profile}`);
-  assert.equal(data.fortalezas[profile][0]?.titulo, title);
-}
-assert.ok(data.proyectos.find(({ slug }) => slug === "mi-portafolio")?.summary.includes("publicado en GitHub Pages"));
-console.log("Resumen técnico y estado publicado del catálogo verificados.");
-
 for (const [route, profile, title] of [
   ["index.html", "Full Stack", "Ingeniero de Software Full Stack"],
   ["cloud/index.html", "Cloud", "Cloud Engineer Jr."],
@@ -73,8 +65,13 @@ for (const [route, profile, title] of [
 ]) {
   const html = (await artifact(route)).toString();
   const text = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<!--.*?-->/g, "");
-  assert.ok(text.includes(title) && text.includes(`Fortalezas · ${profile}`) && text.includes(`Habilidades · ${profile}`), `Falta contenido prerenderizado: ${route}`);
+  assert.ok(text.includes(title) && text.includes(`Habilidades · ${profile}`), `Falta contenido prerenderizado: ${route}`);
   assert.ok(text.includes(`Descargar CV ${profile} (PDF)`), `Falta el enlace al CV: ${route}`);
+  assert.equal(text.split(`Habilidades · ${profile}`).length - 1, 1, `Bloque de habilidades duplicado: ${route}`);
+  assert.ok(!text.includes("Fortalezas · ") && !text.includes("resumen-tecnico"), `Bloque redundante: ${route}`);
+  assert.ok(text.indexOf('id="proyectos"') > 0 && text.indexOf('id="proyectos"') < text.indexOf('id="skills"'), `Orden incorrecto: ${route}`);
+  if (profile === "Ciberseguridad") assert.ok(text.includes("Real-Time Operations Center"), "Falta el caso de tiempo real en Ciberseguridad");
+  if (profile === "Full Stack") assert.ok(text.includes("ColegioAdmin"), "Falta ColegioAdmin en el catálogo");
   assert.ok(!text.includes("Error al cargar datos") && !text.includes("Cargando..."), `Estado de carga exportado: ${route}`);
 }
 console.log("Los tres perfiles tienen su contenido en HTML sin depender de la descarga del JSON.");

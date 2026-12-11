@@ -1,16 +1,15 @@
 import React from 'react';
 import ProfileNav from '../features/portfolio/components/ProfileNav';
 import { PROFILES, type ProfileId } from '../features/portfolio/content/profiles';
-import { PortfolioLink as Enlace, TechnicalStrength } from '../features/portfolio/model/types';
+import { PortfolioLink as Enlace } from '../features/portfolio/model/types';
 
 interface AboutSectionProps {
     profileId: ProfileId;
-    fortalezas: TechnicalStrength[];
     enlaces: Enlace[];
     id?: string;
 }
 
-export default function AboutSection({ profileId, fortalezas, enlaces, id = "about" }: AboutSectionProps): React.ReactElement {
+export default function AboutSection({ profileId, enlaces, id = "about" }: AboutSectionProps): React.ReactElement {
     const profile = PROFILES[profileId];
     const cvPath = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/cv/${profile.cv}`;
     const enlacesValidos = enlaces.filter((enlace) => enlace.url && enlace.url !== '#');
@@ -63,27 +62,6 @@ export default function AboutSection({ profileId, fortalezas, enlaces, id = "abo
                     </aside>
                 </div>
 
-                <section aria-labelledby="resumen-tecnico" className="border-t-2 border-border/60 pt-8 md:pt-10">
-                    <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                        <div>
-                            <p className="text-sm font-bold uppercase tracking-[0.2em] text-secondary">Perfil técnico</p>
-                            <h3 id="resumen-tecnico" className="mt-2 text-3xl font-bold text-foreground md:text-4xl">Fortalezas · {profile.label}</h3>
-                        </div>
-                        <p className="max-w-md text-base leading-7 text-muted-foreground">Cuatro fortalezas respaldadas por los proyectos y la experiencia de este perfil.</p>
-                    </div>
-
-                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                        {fortalezas.map((fortaleza, index) => (
-                            <article key={fortaleza.titulo} className="border border-border bg-background/70 p-5">
-                                <p className="text-xl font-bold text-primary">
-                                    {String(index + 1).padStart(2, "0")} {fortaleza.titulo}
-                                </p>
-                                <p className="mt-2 text-sm font-bold uppercase tracking-[0.12em] text-accent">{fortaleza.enfoque}</p>
-                                <p className="mt-3 text-base leading-7 text-muted-foreground">{fortaleza.descripcion}</p>
-                            </article>
-                        ))}
-                    </div>
-                </section>
             </div>
         </section>
     );
