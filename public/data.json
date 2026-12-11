@@ -134,7 +134,7 @@
       "learnings": ["Diseño de reconexión y recuperación del historial", "Observabilidad con Prometheus, Grafana y OpenTelemetry"],
       "limitations": ["El MVP es el chat, no la consola de incidentes completa", "Demo pública simulada, sin backend", "Sin despliegue AWS verificado"],
       "nextSteps": ["Diseñar el flujo de incidentes y el MCP de operaciones", "Validar un despliegue en AWS"],
-      "repositoryUrl": "https://github.com/0xStyx507/Chat_WebSocket_Bidireccional",
+      "repositoryUrl": "https://github.com/0xStyx507/real-time-operations-center",
       "demoUrl": "https://relay-chat-demo-0xstyx507.famouswallaby5.chatgpt.site/"
     },
     {
