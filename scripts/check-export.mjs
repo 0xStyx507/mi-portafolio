@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const artifact = (name) => readFile(new URL(`../out/${name}`, import.meta.url));
+const exportRoot = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL("../out/", import.meta.url));
+const artifact = (name) => readFile(join(exportRoot, name));
 for (const page of ["index.html", "cloud/index.html", "ciberseguridad/index.html"]) {
   assert.ok((await artifact(page)).length > 0, `Falta la ruta estática: ${page}`);
 }
