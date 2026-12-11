@@ -26,15 +26,14 @@
   "enlaces": [
     { "label": "GitHub", "url": "https://github.com/0xStyx507" },
     { "label": "Correo", "url": "mailto:2apty507@gmail.com" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/abdiel-bernal/" },
-    { "label": "Currículum", "url": "https://docs.google.com/document/d/1mlSndpNCl13XjpbfmlsVNs9PNHDv_sUBbO24w8Xk0JY/edit?usp=sharing" }
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/abdiel-bernal/" }
   ],
   "skills": [
     {
       "titulo": "Backend Development",
       "enfoque": "APIs, lógica de negocio y servicios",
       "descripcion": "Construcción y mantenimiento de servicios backend, APIs REST, validaciones, manejo de errores y documentación técnica.",
-      "herramientas": ["Node.js", "Nest.js", "Java", "Spring Boot", "APIs REST", "JWT", "Mongoose"]
+      "herramientas": ["Node.js", "Nest.js", "Java", "Spring Boot", "APIs REST", "JWT", "Mongoose", "Go"]
     },
     {
       "titulo": "Frontend & UI",
@@ -70,8 +69,8 @@
   "proyectos": [
     {
       "slug": "secure-service-desk",
-      "title": "Secure Service Desk API",
-      "summary": "API de service desk con NestJS, MongoDB, GridFS, Redis y BullMQ, acompañada de frontend demo y controles de seguridad aplicados.",
+      "title": "Secure Service Desk",
+      "summary": "Desarrollé el flujo web para crear tickets, comentar y cambiar su estado. La demo pública simula el recorrido con datos ficticios; el flujo real se validó aparte con usuarios y roles de prueba.",
       "featured": true,
       "categories": ["Full Stack", "Backend", "Ciberseguridad", "DevSecOps", "Cloud"],
       "status": "in-development",
@@ -83,17 +82,18 @@
       "solution": "Separación entre API y workers, MongoDB como fuente de verdad, Redis reconstruible y flujos explícitos de autenticación, autorización y procesamiento asíncrono.",
       "technicalDecisions": ["TypeScript estricto", "JWT RS256 con refresh HttpOnly", "MCP con flujo prepare → confirm/cancel", "Nginx como reverse proxy"],
       "security": ["RBAC y autorización por recurso", "CSRF, MFA TOTP y step-up", "Validación de adjuntos JPEG/PNG", "Auditoría, Trivy, Dependabot y OWASP ZAP report-only"],
-      "testing": ["Lint y typecheck", "Pruebas unitarias, cobertura, E2E e integración con contenedores desechables", "Exportación OpenAPI"],
+      "testing": ["Lint, typecheck y cobertura", "Pruebas de API, web e integración con MongoDB y Redis reales en CI", "Smoke local S3/SQS con Floci"],
       "cicd": ["Docker Compose", "GitHub Actions", "Trivy", "Dependabot"],
       "learnings": ["Diseño de servicios seguros", "Procesamiento con colas", "Separación entre persistencia principal y cache"],
-      "limitations": ["MVP monoinquilino", "ZAP aún report-only", "Adaptadores cloud pendientes de smoke real"],
-      "nextSteps": ["Validar integraciones cloud en entorno real", "Completar hardening operativo", "Ampliar cobertura funcional"],
-      "repositoryUrl": "https://github.com/0xStyx507/secure-service-desk"
+      "limitations": ["MVP monoinquilino", "Demo pública simulada, sin backend", "ZAP genera reportes; sus hallazgos no bloquean el CI", "AWS real no desplegado ni validado"],
+      "nextSteps": ["Validar adaptadores en un entorno AWS de desarrollo", "Revisar los hallazgos de ZAP antes de convertirlos en un control bloqueante"],
+      "repositoryUrl": "https://github.com/0xStyx507/secure-service-desk",
+      "demoUrl": "https://0xstyx507.github.io/secure-service-desk/"
     },
     {
       "slug": "developer-community-platform",
       "title": "Developer Community Platform",
-      "summary": "Plataforma full-stack para publicaciones, respuestas, etiquetas y colaboración técnica, con backend seguro y frontend inicial.",
+      "summary": "Construí el flujo de publicaciones y respuestas que conecta Next.js con Spring Boot y PostgreSQL. La demo pública es una simulación; las pruebas de integración confirmaron que una respuesta persistía para otros lectores.",
       "featured": true,
       "categories": ["Full Stack", "Backend", "DevSecOps"],
       "status": "in-development",
@@ -105,38 +105,99 @@
       "solution": "Backend con separación explícita de responsabilidades, autenticación con sesiones seguras y frontend Next.js para explorar y gestionar contenido.",
       "technicalDecisions": ["Java 21 y Spring Boot", "Migraciones con Flyway", "PostgreSQL para persistencia", "Node.js 22 en CI"],
       "security": ["JWT y refresh token en cookie HttpOnly", "BCrypt", "Validación Jakarta Bean Validation", "Auditoría de eventos relevantes"],
-      "testing": ["Health checks", "Contrato OpenAPI", "Validaciones automatizadas del backend en CI"],
+      "testing": ["Contrato OpenAPI y health checks", "Chromium: registro, publicación y respuesta con Spring Boot y PostgreSQL", "Pruebas de permisos para editar y archivar"],
       "cicd": ["Docker Compose", "GitHub Actions", "PostgreSQL en desarrollo y CI"],
       "learnings": ["Diseño de Clean Architecture", "Separación de contratos mediante DTOs", "Autorización como política reemplazable"],
-      "limitations": ["Frontend inicial", "Plataforma en evolución activa"],
-      "nextSteps": ["Completar experiencia del frontend", "Ampliar pruebas de integración", "Agregar observabilidad de producción"],
-      "repositoryUrl": "https://github.com/0xStyx507/Developer-Community-Platform"
+      "limitations": ["Plataforma en evolución", "Demo pública simulada, sin API", "Despliegue full-stack no verificado"],
+      "nextSteps": ["Completar el panel de moderación", "Validar observabilidad y despliegue de la aplicación completa"],
+      "repositoryUrl": "https://github.com/0xStyx507/Developer-Community-Platform",
+      "demoUrl": "https://dev-community-demo-0xstyx507.famouswallaby5.chatgpt.site/"
     },
     {
-      "slug": "hyperbank",
-      "title": "Hyperbank",
-      "summary": "Concepto de plataforma bancaria para una prueba técnica, centrado en movimientos monetarios, ledger confiable y controles de seguridad.",
-      "featured": false,
-      "visible": false,
-      "categories": ["Full Stack", "Backend", "Fintech", "Ciberseguridad"],
+      "slug": "real-time-operations-center",
+      "title": "Real-Time Operations Center",
+      "summary": "Relay Chat es el MVP: dos clientes intercambian mensajes en tiempo real y recuperan el historial tras un corte. La demo pública simula la reconexión; el comportamiento real se validó por separado con el stack Go y Next.js.",
+      "featured": true,
+      "categories": ["Full Stack", "Backend", "Go", "Sistemas distribuidos", "DevSecOps"],
+      "status": "in-development",
+      "origin": "personal",
+      "stack": ["Go", "Chi", "Gorilla WebSocket", "Next.js", "React", "TypeScript", "PostgreSQL", "Redis", "Docker Compose", "Terraform"],
+      "architecture": "Monolito modular Go con API REST y WebSocket; Next.js para la interfaz y PostgreSQL para el historial.",
+      "patterns": ["Monolito modular", "Cliente-servidor", "Comunicación orientada a eventos"],
+      "problem": "Mantener actualizadas las conversaciones de una sala incluso tras interrupciones temporales.",
+      "solution": "Reconexión automática con reintentos limitados y reconciliación por ID con el historial persistido, sin perder el borrador.",
+      "technicalDecisions": ["Go + Next.js en la versión actual", "PostgreSQL como fuente del historial", "Java/Swing conservado como implementación histórica"],
+      "security": ["WebSocket autenticado y acceso por membresía de sala", "Controles de dependencias y análisis de seguridad en CI"],
+      "testing": ["Intercambio bidireccional entre dos usuarios", "Chromium: corte de conexión, recuperación sin duplicados y conservación del borrador", "Smoke de carga HTTP y WebSocket con k6"],
+      "cicd": ["GitHub Actions", "Docker Compose", "Trivy, gosec y govulncheck", "Terraform validado en CI"],
+      "learnings": ["Diseño de reconexión y recuperación del historial", "Observabilidad con Prometheus, Grafana y OpenTelemetry"],
+      "limitations": ["El MVP es el chat, no la consola de incidentes completa", "Demo pública simulada, sin backend", "Sin despliegue AWS verificado"],
+      "nextSteps": ["Diseñar el flujo de incidentes y el MCP de operaciones", "Validar un despliegue en AWS"],
+      "repositoryUrl": "https://github.com/0xStyx507/real-time-operations-center",
+      "demoUrl": "https://relay-chat-demo-0xstyx507.famouswallaby5.chatgpt.site/"
+    },
+    {
+      "slug": "digital-banking-platform",
+      "title": "Digital Banking Platform",
+      "summary": "Simulación de banca digital con datos ficticios. Construí un flujo web y móvil con MFA y transferencias que pueden reintentarse sin duplicar el movimiento. No es un producto en producción.",
+      "featured": true,
+      "visible": true,
+      "categories": [
+        "Full Stack",
+        "Backend",
+        "Fintech",
+        "Ciberseguridad"
+      ],
       "status": "technical-test",
       "origin": "technical-test",
-      "stack": ["Go", "React", "TypeScript", "PostgreSQL", "TigerBeetle", "Docker", "MCP"],
-      "architecture": "API Go + cliente web React + ledger transaccional + PostgreSQL para datos auxiliares",
-      "patterns": ["Hexagonal architecture", "Ledger-based accounting", "Idempotent commands"],
-      "problem": "Diseñar una base bancaria verificable donde los balances sean consistentes, las operaciones puedan repetirse de forma segura y cada movimiento quede trazable.",
-      "solution": "Propuesta de una API orientada a comandos, un ledger especializado para dinero y una interfaz web para consultar cuentas y operaciones con confirmaciones explícitas.",
-      "technicalDecisions": ["No usar float para dinero", "Separar el ledger de la persistencia auxiliar", "Diseñar operaciones idempotentes", "Mantener MCP detrás de confirmación explícita"],
-      "security": ["Validación de ownership y autorización por operación", "No guardar secretos en el repositorio", "Auditoría de movimientos y acciones sensibles", "Defensa contra replay e inyección de prompts"],
-      "testing": ["Casos de saldo y transferencia", "Pruebas de idempotencia y replay", "Integración API/ledger", "Smoke test con Docker Compose"],
-      "cicd": ["Docker Compose", "GitHub Actions", "Escaneo de dependencias y contenedores"],
-      "learnings": ["Modelado de dominios financieros", "Consistencia e idempotencia", "Diseño de herramientas con confirmación humana"],
-      "limitations": ["Concepto en revisión", "No publicado en el catálogo", "Integraciones y alcance funcional pendientes"],
-      "nextSteps": ["Definir flujos y límites del MVP", "Completar la arquitectura", "Construir y validar los casos de dinero", "Preparar documentación técnica" ]
+      "stack": [
+        "Go",
+        "React",
+        "TypeScript",
+        "Expo",
+        "PostgreSQL",
+        "TigerBeetle",
+        "Docker Compose"
+      ],
+      "architecture": "API en Go, cliente web React y cliente móvil Expo. TigerBeetle registra los movimientos; PostgreSQL guarda identidad y auditoría.",
+      "patterns": [
+        "Hexagonal architecture",
+        "Ledger-based accounting",
+        "Idempotent commands"
+      ],
+      "problem": "Un cliente puede perder la respuesta cuando una transferencia ya fue procesada y necesitar reintentar sin duplicarla.",
+      "solution": "El cliente conserva la clave de la operación. Si la respuesta se pierde, el reintento reutiliza la misma clave y recupera el resultado sin aplicar de nuevo el movimiento.",
+      "technicalDecisions": [
+        "Representar dinero en unidades menores enteras, sin coma flotante.",
+        "Separar el libro mayor de la persistencia de identidad y auditoría.",
+        "Reutilizar una clave de idempotencia estable ante respuestas ambiguas."
+      ],
+      "security": [
+        "Inicio de sesión con MFA y validación de acceso a cuentas.",
+        "Confirmación explícita de las operaciones sensibles.",
+        "Trazabilidad separada de los movimientos."
+      ],
+      "testing": [
+        "En Chromium, tras perder la respuesta y reintentar una transferencia ficticia de USD 2.50, se registró un solo débito y un solo crédito.",
+        "En un emulador Android, el cliente conservó la operación tras reiniciar el proceso; la prueba no fue un recorrido visual."
+      ],
+      "cicd": [
+        "Stack de prueba reproducible con Docker Compose y validaciones automatizadas en GitHub Actions."
+      ],
+      "learnings": [
+        "Diseñar reintentos sin duplicar operaciones y verificar el resultado en ambos lados del movimiento."
+      ],
+      "limitations": [
+        "Repositorio privado; no se comparte código fuente ni hay demo pública.",
+        "No validado en producción ni probado con dinero real."
+      ],
+      "nextSteps": [
+        "Validar el recorrido visual móvil y definir los requisitos de un entorno de producción."
+      ]
     },
     {
       "slug": "mi-portafolio",
-      "title": "Portafolio Personal",
+      "title": "Mi Portafolio",
       "summary": "Catálogo técnico construido con Next.js, React, TypeScript y Tailwind CSS, con contenido editable desde JSON y filtros por especialidad y estado.",
       "featured": true,
       "categories": ["Full Stack", "Frontend"],
@@ -155,28 +216,6 @@
       "limitations": ["Las capturas y diagramas aún no están integrados", "No hay suite E2E en el repositorio"],
       "nextSteps": ["Incorporar pruebas automatizadas", "Agregar capturas reales por proyecto", "Publicar una demo estable"],
       "repositoryUrl": "https://github.com/0xStyx507/mi-portafolio"
-    },
-    {
-      "slug": "chat-websocket-bidireccional",
-      "title": "Chat WebSocket Bidireccional",
-      "summary": "Aplicación cliente-servidor en Java para intercambio de acciones y mensajes de texto en tiempo real mediante WebSocket.",
-      "featured": false,
-      "categories": ["Sistemas distribuidos", "Proyectos académicos"],
-      "status": "academic",
-      "origin": "academic",
-      "stack": ["Java 17", "Spring Boot 3.2.5", "WebSocket", "Swing", "Jackson", "Lombok", "Maven"],
-      "architecture": "Dos aplicaciones independientes: cliente y servidor con conexión persistente",
-      "patterns": ["Client-server", "Event-driven communication"],
-      "problem": "Permitir comunicación bidireccional sin depender de solicitudes HTTP repetitivas.",
-      "solution": "Servidor WebSocket que procesa acciones y mensajes, y cliente Swing que mantiene la conexión y muestra respuestas.",
-      "technicalDecisions": ["Separar cliente y servidor", "Usar JSON para el protocolo", "Mantener interfaz Swing para el ejercicio"],
-      "security": ["Ejercicio local sin autenticación ni autorización de producción"],
-      "testing": ["Pruebas manuales de conexión", "Validación de acciones TIME, DATE, HELLO y eco"],
-      "cicd": ["Maven", "GitHub"],
-      "learnings": ["Ciclo de vida de WebSocket", "Comunicación persistente", "Serialización JSON"],
-      "limitations": ["Sin reconexión automática", "Sin identidad de usuarios ni persistencia"],
-      "nextSteps": ["Agregar autenticación", "Manejar reconexiones", "Automatizar pruebas del protocolo"],
-      "repositoryUrl": "https://github.com/0xStyx507/Chat_WebSocket_Bidireccional"
     },
     {
       "slug": "java-sockets-cliente-servidor",
@@ -239,7 +278,7 @@
       "logo": "/assets/money-free-flex-logo.png",
       "ubicacion": "Panamá",
       "contexto": "Marca comercial de MultimoneyCo S.A. enfocada en una app multimoneda para gestionar e intercambiar divisas y activos digitales.",
-      "año": "nov. 2024 - actualidad",
+      "año": "Ingreso: nov. 2024",
       "descripcion": "Participación en desarrollo, mantenimiento de aplicaciones, validación de APIs, documentación técnica, revisión de seguridad, soporte a cambios e integración entre servicios."
     }
   ],
