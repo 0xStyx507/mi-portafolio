@@ -1,3 +1,5 @@
+import type { ProfileId } from "../content/profiles";
+
 export const PROJECT_STATUSES = [
   "completed",
   "in-development",
@@ -80,7 +82,7 @@ export interface PortfolioData {
   fortalezas: TechnicalStrength[];
   enlaces: PortfolioLink[];
   proyectos: Project[];
-  skills: SkillGroup[];
+  skills: Record<ProfileId, SkillGroup[]>;
   formacion: Education[];
   experiencia: Experience[];
   añoPie: string;
