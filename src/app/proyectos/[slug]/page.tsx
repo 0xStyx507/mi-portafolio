@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import data from "../../../../public/data.json";
 import { PROJECT_CASES, projectCaseHref } from "../../../features/portfolio/content/projectCases";
-import { validatePortfolioData } from "../../../features/portfolio/model/portfolioDataSchema";
+import { staticPortfolioData } from "../../../features/portfolio/content/staticPortfolioData";
 
-const catalog = validatePortfolioData(data);
-const cases = catalog.proyectos.filter(
+const cases = staticPortfolioData.proyectos.filter(
   (project) => project.visible !== false && project.featured && projectCaseHref(project.slug),
 );
 type CaseProps = { params: Promise<{ slug: string }> };

@@ -65,3 +65,16 @@ for (const [profile, title] of Object.entries(firstStrength)) {
 }
 assert.ok(data.proyectos.find(({ slug }) => slug === "mi-portafolio")?.summary.includes("publicado en GitHub Pages"));
 console.log("Resumen técnico y estado publicado del catálogo verificados.");
+
+for (const [route, profile, title] of [
+  ["index.html", "Full Stack", "Ingeniero de Software Full Stack"],
+  ["cloud/index.html", "Cloud", "Cloud Engineer Jr."],
+  ["ciberseguridad/index.html", "Ciberseguridad", "Analista de Ciberseguridad y Monitoreo"],
+]) {
+  const html = (await artifact(route)).toString();
+  const text = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<!--.*?-->/g, "");
+  assert.ok(text.includes(title) && text.includes(`Fortalezas · ${profile}`) && text.includes(`Habilidades · ${profile}`), `Falta contenido prerenderizado: ${route}`);
+  assert.ok(text.includes(`Descargar CV ${profile} (PDF)`), `Falta el enlace al CV: ${route}`);
+  assert.ok(!text.includes("Error al cargar datos") && !text.includes("Cargando..."), `Estado de carga exportado: ${route}`);
+}
+console.log("Los tres perfiles tienen su contenido en HTML sin depender de la descarga del JSON.");

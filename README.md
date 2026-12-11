@@ -47,12 +47,8 @@ src/
 │       │   └── PortfolioPage.tsx
 │       ├── content/
 │       │   └── copy.ts
-│       ├── hooks/
-│       │   └── usePortfolioData.ts
 │       ├── model/
 │       │   └── types.ts
-│       ├── services/
-│       │   └── portfolioDataService.ts
 │       └── index.ts
 public/
 ├── data.json
@@ -65,10 +61,9 @@ La página principal en [src/app/page.tsx] delega la composición al feature `po
 
 El flujo principal es:
 
-1. `PortfolioPage` carga los datos con `usePortfolioData`.
-2. `PortfolioDataService` lee `public/data.json`.
-3. Los componentes de secciones renderizan el contenido y mantienen la UI desacoplada de la fuente de datos.
-4. `ContactSection` toma el correo desde el enlace `mailto:` del JSON, para evitar duplicación manual.
+1. La compilación importa y valida `public/data.json` una sola vez.
+2. Las páginas de los perfiles y las fichas usan la misma versión de los datos. El texto queda en el HTML exportado y el navegador no tiene que descargar el JSON para mostrarlo.
+3. `ContactSection` toma el correo desde el enlace `mailto:` del catálogo.
 
 ## Datos del portafolio
 
@@ -87,7 +82,7 @@ Ahí se definen:
 
 Cada proyecto incluye `slug`, `title`, `summary`, `featured`, `categories`, `status`, stack,
 arquitectura, decisiones técnicas, seguridad, pruebas, CI/CD, aprendizajes, limitaciones y
-próximos pasos. `PortfolioDataService` valida esta forma antes de renderizarla.
+próximos pasos. La validación del esquema se ejecuta durante la compilación.
 
 ## Desarrollo
 
