@@ -69,7 +69,7 @@ for (const [route, profile, title] of [
   assert.ok(text.includes(`Descargar CV ${profile} (PDF)`), `Falta el enlace al CV: ${route}`);
   assert.equal(text.split(`Habilidades · ${profile}`).length - 1, 1, `Bloque de habilidades duplicado: ${route}`);
   assert.ok(!text.includes("Fortalezas · ") && !text.includes("resumen-tecnico"), `Bloque redundante: ${route}`);
-  assert.ok(text.indexOf('id="proyectos"') > 0 && text.indexOf('id="proyectos"') < text.indexOf('id="skills"'), `Orden incorrecto: ${route}`);
+  assert.ok(text.indexOf('id="skills"') > 0 && text.indexOf('id="skills"') < text.indexOf('id="proyectos"'), `Orden incorrecto: ${route}`);
   if (profile === "Ciberseguridad") assert.ok(text.includes("Real-Time Operations Center"), "Falta el caso de tiempo real en Ciberseguridad");
   if (profile === "Full Stack") assert.ok(text.includes("ColegioAdmin"), "Falta ColegioAdmin en el catálogo");
   assert.ok(!text.includes("Error al cargar datos") && !text.includes("Cargando..."), `Estado de carga exportado: ${route}`);
