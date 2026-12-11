@@ -30,8 +30,8 @@ console.log("Cuatro casos de estudio estáticos verificados.");
 
 const skillCoverage = {
   "full-stack": [
-    "Integración de APIs",
-    "Modelado de dominio (DDD)",
+    "Diseño, desarrollo e integración de APIs",
+    "Arquitectura de software y DDD",
     "Programación orientada a objetos (POO)",
     "Sistemas en tiempo real y asíncronos",
     "Pruebas y calidad"
@@ -75,3 +75,10 @@ for (const [route, profile, title] of [
   assert.ok(!text.includes("Error al cargar datos") && !text.includes("Cargando..."), `Estado de carga exportado: ${route}`);
 }
 console.log("Los tres perfiles tienen su contenido en HTML sin depender de la descarga del JSON.");
+
+const [api, architecture, oop] = data.skills["full-stack"];
+assert.ok(api.descripcion.includes("implemento"));
+for (const tag of ["Microservicios", "Despliegue multiimagen", "Diseño multizona"]) {
+  assert.ok(architecture.herramientas.includes(tag), `Falta ${tag}`);
+}
+assert.ok(oop.herramientas.includes("Inyección de dependencias"));

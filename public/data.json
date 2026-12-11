@@ -9,35 +9,37 @@
   "skills": {
     "full-stack": [
       {
-        "titulo": "Integración de APIs",
-        "enfoque": "Contratos y clientes",
-        "descripcion": "Diseño y documento APIs; conecto clientes web y móviles con el backend y valido datos, autenticación y respuestas de error.",
+        "titulo": "Diseño, desarrollo e integración de APIs",
+        "enfoque": "De los endpoints a sus clientes",
+        "descripcion": "Diseño, implemento y documento APIs REST. Defino endpoints y contratos OpenAPI, manejo autenticación, validación y errores, e integro los servicios con clientes web y móviles.",
         "herramientas": [
           "REST",
           "OpenAPI",
-          "Validación de datos",
-          "Contratos compartidos"
+          "Diseño de endpoints",
+          "Integración web y móvil"
         ]
       },
       {
-        "titulo": "Modelado de dominio (DDD)",
-        "enfoque": "Arquitectura y reglas de negocio",
-        "descripcion": "Aplico principios de DDD para dividir el sistema por dominios, separar reglas de acceso y transiciones, y modelar estados y operaciones sensibles.",
+        "titulo": "Arquitectura de software y DDD",
+        "enfoque": "Dominios, servicios y despliegue",
+        "descripcion": "Modelo reglas de negocio con principios de DDD y organizo aplicaciones como monolitos modulares o microservicios. Empaqueto componentes en imágenes de contenedor independientes y diseño su distribución multizona para mejorar la disponibilidad.",
         "herramientas": [
-          "Dominios",
-          "Monolito modular",
-          "Flujos de estado",
-          "Idempotencia"
+          "DDD",
+          "Monolitos modulares",
+          "Microservicios",
+          "Despliegue multiimagen",
+          "Diseño multizona"
         ]
       },
       {
         "titulo": "Programación orientada a objetos (POO)",
-        "enfoque": "Diseño mantenible",
-        "descripcion": "Separo responsabilidades con clases, interfaces y composición. Encapsulo reglas de negocio para poder probarlas sin depender de la interfaz.",
+        "enfoque": "Componentes que se pueden probar y mantener",
+        "descripcion": "Diseño servicios con responsabilidades claras. Encapsulo reglas de negocio y uso interfaces, composición e inyección de dependencias para probarlas sin depender de la interfaz gráfica ni de la base de datos.",
         "herramientas": [
           "Encapsulación",
           "Interfaces",
           "Composición",
+          "Inyección de dependencias",
           "Java / Spring Boot"
         ]
       },
