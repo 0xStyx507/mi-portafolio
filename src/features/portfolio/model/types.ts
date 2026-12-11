@@ -25,12 +25,6 @@ export interface SkillGroup {
   herramientas: string[];
 }
 
-export interface TechnicalStrength {
-  titulo: string;
-  enfoque: string;
-  descripcion: string;
-}
-
 export interface Project {
   slug: string;
   title: string;
@@ -79,7 +73,6 @@ export interface Experience {
 export interface PortfolioData {
   nombre: string;
   descripcion: string;
-  fortalezas: Record<ProfileId, TechnicalStrength[]>;
   enlaces: PortfolioLink[];
   proyectos: Project[];
   skills: Record<ProfileId, SkillGroup[]>;

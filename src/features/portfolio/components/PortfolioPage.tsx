@@ -34,9 +34,9 @@ export default function PortfolioPage({
     <div className="min-h-screen bg-background pt-20 text-foreground">
       <Navbar />
 
-      <AboutSection profileId={profileId} fortalezas={data.fortalezas[profileId]} enlaces={data.enlaces} />
-      <SkillsSection skills={data.skills[profileId]} profileLabel={profile.label} />
+      <AboutSection profileId={profileId} enlaces={data.enlaces} />
       <ProjectsSection key={profileId} proyectos={projects} />
+      <SkillsSection skills={data.skills[profileId]} profileLabel={profile.label} />
       <EducationSection formacion={data.formacion} />
       <ExperienceSection experiencia={data.experiencia} />
       <ContactSection emailDestino={emailDestino} />

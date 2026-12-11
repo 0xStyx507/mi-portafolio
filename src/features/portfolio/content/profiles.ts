@@ -24,7 +24,7 @@ export const PROFILES = {
     title: "Analista de Ciberseguridad y Monitoreo",
     summary: "Trabajo en monitoreo y seguridad aplicada. Uso mi base de desarrollo para entender el flujo de una aplicación, validar controles y analizar evidencias sin perder el contexto operativo.",
     projectContext: "Controles verificables: MFA, permisos, auditoría y validación de dependencias.",
-    projects: ["secure-service-desk", "digital-banking-platform"],
+    projects: ["secure-service-desk", "real-time-operations-center", "digital-banking-platform"],
   },
 } as const;
 
@@ -38,6 +38,7 @@ export const PROFILE_PROJECT_SUMMARIES: Record<ProfileId, Readonly<Partial<Recor
     "digital-banking-platform": "Entorno reproducible con Docker Compose para API, web y datos. Los flujos con cuentas ficticias se verificaron en CI; no es un despliegue bancario real.",
   },
   ciberseguridad: {
+    "real-time-operations-center": "Autenticación WebSocket, acceso por pertenencia a una sala y validación con dos clientes. Incluye métricas y trazas en laboratorio y análisis de dependencias en CI.",
     "secure-service-desk": "MFA, permisos por rol y recurso, y auditoría. En una prueba del sistema real, una nota interna era visible para el personal autorizado, pero no para quien abrió el ticket.",
     "digital-banking-platform": "MFA y confirmación explícita de operaciones sensibles. En una prueba con datos ficticios, reintentar una transferencia tras perder la respuesta produjo un solo débito y un solo crédito.",
   },

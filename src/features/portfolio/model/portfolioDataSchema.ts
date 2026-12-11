@@ -40,15 +40,6 @@ function isSkillGroup(value: unknown): boolean {
   );
 }
 
-function isTechnicalStrength(value: unknown): boolean {
-  return (
-    isRecord(value) &&
-    isString(value.titulo) &&
-    isString(value.enfoque) &&
-    isString(value.descripcion)
-  );
-}
-
 function isEducation(value: unknown): boolean {
   return isRecord(value) && isString(value.titulo) && isString(value.institucion) && isString(value.año);
 }
@@ -99,14 +90,6 @@ export function validatePortfolioData(value: unknown): PortfolioData {
 
   if (!isString(value.nombre) || !isString(value.descripcion) || !isString(value.añoPie)) {
     throw new Error("Portfolio identity fields are invalid");
-  }
-
-  const strengths = value.fortalezas;
-  if (!isRecord(strengths) || !Object.keys(PROFILES).every((id) => {
-    const cards = strengths[id];
-    return Array.isArray(cards) && cards.length > 0 && cards.every(isTechnicalStrength);
-  })) {
-    throw new Error("Portfolio technical strengths are invalid");
   }
 
   if (!Array.isArray(value.enlaces) || !value.enlaces.every(isLink)) {
