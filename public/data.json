@@ -26,15 +26,14 @@
   "enlaces": [
     { "label": "GitHub", "url": "https://github.com/0xStyx507" },
     { "label": "Correo", "url": "mailto:2apty507@gmail.com" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/abdiel-bernal/" },
-    { "label": "Currículum", "url": "https://docs.google.com/document/d/1mlSndpNCl13XjpbfmlsVNs9PNHDv_sUBbO24w8Xk0JY/edit?usp=sharing" }
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/abdiel-bernal/" }
   ],
   "skills": [
     {
       "titulo": "Backend Development",
       "enfoque": "APIs, lógica de negocio y servicios",
       "descripcion": "Construcción y mantenimiento de servicios backend, APIs REST, validaciones, manejo de errores y documentación técnica.",
-      "herramientas": ["Node.js", "Nest.js", "Java", "Spring Boot", "APIs REST", "JWT", "Mongoose"]
+      "herramientas": ["Node.js", "Nest.js", "Java", "Spring Boot", "APIs REST", "JWT", "Mongoose", "Go"]
     },
     {
       "titulo": "Frontend & UI",
@@ -70,8 +69,8 @@
   "proyectos": [
     {
       "slug": "secure-service-desk",
-      "title": "Secure Service Desk API — NestJS, MongoDB, Redis y AWS",
-      "summary": "Mesa de ayuda con un flujo web de tickets, comentarios y cambios de estado. Incluye una demo estática con datos ficticios y adaptadores AWS compatibles probados en local.",
+      "title": "Secure Service Desk",
+      "summary": "Desarrollé el flujo web para crear tickets, comentar y cambiar su estado. La demo pública simula el recorrido con datos ficticios; el flujo real se validó aparte con usuarios y roles de prueba.",
       "featured": true,
       "categories": ["Full Stack", "Backend", "Ciberseguridad", "DevSecOps", "Cloud"],
       "status": "in-development",
@@ -93,8 +92,8 @@
     },
     {
       "slug": "developer-community-platform",
-      "title": "Developer Community Platform — Spring Boot y Next.js",
-      "summary": "Comunidad técnica con registro, publicaciones, etiquetas y respuestas persistidas. El flujo funciona con Spring Boot, PostgreSQL y Next.js.",
+      "title": "Developer Community Platform",
+      "summary": "Construí el flujo de publicaciones y respuestas que conecta Next.js con Spring Boot y PostgreSQL. La demo pública es una simulación; las pruebas de integración confirmaron que una respuesta persistía para otros lectores.",
       "featured": true,
       "categories": ["Full Stack", "Backend", "DevSecOps"],
       "status": "in-development",
@@ -115,9 +114,9 @@
       "demoUrl": "https://dev-community-demo-0xstyx507.famouswallaby5.chatgpt.site/"
     },
     {
-      "slug": "chat-websocket-bidireccional",
+      "slug": "real-time-operations-center",
       "title": "Real-Time Operations Center",
-      "summary": "Relay Chat es el MVP de este proyecto: chat en tiempo real con Go y Next.js, salas persistentes y recuperación del historial tras un corte.",
+      "summary": "Relay Chat es el MVP: dos clientes intercambian mensajes en tiempo real y recuperan el historial tras un corte. La demo pública simula la reconexión; el comportamiento real se validó por separado con el stack Go y Next.js.",
       "featured": true,
       "categories": ["Full Stack", "Backend", "Go", "Sistemas distribuidos", "DevSecOps"],
       "status": "in-development",
@@ -136,6 +135,65 @@
       "nextSteps": ["Diseñar el flujo de incidentes y el MCP de operaciones", "Validar un despliegue en AWS"],
       "repositoryUrl": "https://github.com/0xStyx507/real-time-operations-center",
       "demoUrl": "https://relay-chat-demo-0xstyx507.famouswallaby5.chatgpt.site/"
+    },
+    {
+      "slug": "digital-banking-platform",
+      "title": "Digital Banking Platform",
+      "summary": "Simulación de banca digital con datos ficticios. Construí un flujo web y móvil con MFA y transferencias que pueden reintentarse sin duplicar el movimiento. No es un producto en producción.",
+      "featured": true,
+      "visible": true,
+      "categories": [
+        "Full Stack",
+        "Backend",
+        "Fintech",
+        "Ciberseguridad"
+      ],
+      "status": "technical-test",
+      "origin": "technical-test",
+      "stack": [
+        "Go",
+        "React",
+        "TypeScript",
+        "Expo",
+        "PostgreSQL",
+        "TigerBeetle",
+        "Docker Compose"
+      ],
+      "architecture": "API en Go, cliente web React y cliente móvil Expo. TigerBeetle registra los movimientos; PostgreSQL guarda identidad y auditoría.",
+      "patterns": [
+        "Hexagonal architecture",
+        "Ledger-based accounting",
+        "Idempotent commands"
+      ],
+      "problem": "Un cliente puede perder la respuesta cuando una transferencia ya fue procesada y necesitar reintentar sin duplicarla.",
+      "solution": "El cliente conserva la clave de la operación. Si la respuesta se pierde, el reintento reutiliza la misma clave y recupera el resultado sin aplicar de nuevo el movimiento.",
+      "technicalDecisions": [
+        "Representar dinero en unidades menores enteras, sin coma flotante.",
+        "Separar el libro mayor de la persistencia de identidad y auditoría.",
+        "Reutilizar una clave de idempotencia estable ante respuestas ambiguas."
+      ],
+      "security": [
+        "Inicio de sesión con MFA y validación de acceso a cuentas.",
+        "Confirmación explícita de las operaciones sensibles.",
+        "Trazabilidad separada de los movimientos."
+      ],
+      "testing": [
+        "En Chromium, tras perder la respuesta y reintentar una transferencia ficticia de USD 2.50, se registró un solo débito y un solo crédito.",
+        "En un emulador Android, el cliente conservó la operación tras reiniciar el proceso; la prueba no fue un recorrido visual."
+      ],
+      "cicd": [
+        "Stack de prueba reproducible con Docker Compose y validaciones automatizadas en GitHub Actions."
+      ],
+      "learnings": [
+        "Diseñar reintentos sin duplicar operaciones y verificar el resultado en ambos lados del movimiento."
+      ],
+      "limitations": [
+        "Repositorio privado; no se comparte código fuente ni hay demo pública.",
+        "No validado en producción ni probado con dinero real."
+      ],
+      "nextSteps": [
+        "Validar el recorrido visual móvil y definir los requisitos de un entorno de producción."
+      ]
     },
     {
       "slug": "mi-portafolio",
@@ -158,28 +216,6 @@
       "limitations": ["Las capturas y diagramas aún no están integrados", "No hay suite E2E en el repositorio"],
       "nextSteps": ["Incorporar pruebas automatizadas", "Agregar capturas reales por proyecto", "Publicar una demo estable"],
       "repositoryUrl": "https://github.com/0xStyx507/mi-portafolio"
-    },
-    {
-      "slug": "hyperbank",
-      "title": "Digital Banking Platform",
-      "summary": "Simulación de banca digital con datos de prueba, desarrollada como prueba técnica. No corresponde a un producto bancario en producción.",
-      "featured": false,
-      "visible": false,
-      "categories": ["Full Stack", "Backend", "Fintech", "Ciberseguridad"],
-      "status": "technical-test",
-      "origin": "technical-test",
-      "stack": ["Go", "React", "TypeScript", "PostgreSQL", "TigerBeetle", "Docker", "MCP"],
-      "architecture": "API Go + cliente web React + ledger transaccional + PostgreSQL para datos auxiliares",
-      "patterns": ["Hexagonal architecture", "Ledger-based accounting", "Idempotent commands"],
-      "problem": "Diseñar una base bancaria verificable donde los balances sean consistentes, las operaciones puedan repetirse de forma segura y cada movimiento quede trazable.",
-      "solution": "Propuesta de una API orientada a comandos, un ledger especializado para dinero y una interfaz web para consultar cuentas y operaciones con confirmaciones explícitas.",
-      "technicalDecisions": ["No usar float para dinero", "Separar el ledger de la persistencia auxiliar", "Diseñar operaciones idempotentes", "Mantener MCP detrás de confirmación explícita"],
-      "security": ["Validación de ownership y autorización por operación", "No guardar secretos en el repositorio", "Auditoría de movimientos y acciones sensibles", "Defensa contra replay e inyección de prompts"],
-      "testing": ["Casos de saldo y transferencia", "Pruebas de idempotencia y replay", "Integración API/ledger", "Smoke test con Docker Compose"],
-      "cicd": ["Docker Compose", "GitHub Actions", "Escaneo de dependencias y contenedores"],
-      "learnings": ["Modelado de dominios financieros", "Consistencia e idempotencia", "Diseño de herramientas con confirmación humana"],
-      "limitations": ["No publicado en el catálogo", "Repositorio privado", "Validación de reintentos y del entorno integrado pendiente"],
-      "nextSteps": ["Definir flujos y límites del MVP", "Completar la arquitectura", "Construir y validar los casos de dinero", "Preparar documentación técnica"]
     },
     {
       "slug": "java-sockets-cliente-servidor",
@@ -242,7 +278,7 @@
       "logo": "/assets/money-free-flex-logo.png",
       "ubicacion": "Panamá",
       "contexto": "Marca comercial de MultimoneyCo S.A. enfocada en una app multimoneda para gestionar e intercambiar divisas y activos digitales.",
-      "año": "nov. 2024 - actualidad",
+      "año": "Ingreso: nov. 2024",
       "descripcion": "Participación en desarrollo, mantenimiento de aplicaciones, validación de APIs, documentación técnica, revisión de seguridad, soporte a cambios e integración entre servicios."
     }
   ],

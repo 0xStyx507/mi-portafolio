@@ -9,10 +9,11 @@ import ExperienceSection from "../../../components/ExperienceSection";
 import ContactSection from "../../../components/ContactSection";
 import FooterSection from "../../../components/FooterSection";
 import SkillsSection from "../../../components/SkillsSection";
+import { PROFILES, type ProfileId } from "../content/profiles";
 import { TEXTS } from "../content/copy";
 import { usePortfolioData } from "../hooks/usePortfolioData";
 
-export default function PortfolioPage(): React.ReactElement {
+export default function PortfolioPage({ profileId = "full-stack" }: { profileId?: ProfileId }): React.ReactElement {
   const { data, loading, error, retry } = usePortfolioData();
 
   if (loading) {
@@ -42,13 +43,17 @@ export default function PortfolioPage(): React.ReactElement {
     data.enlaces.find((enlace) => enlace.url.startsWith("mailto:"))?.url.replace("mailto:", "") ??
     "";
 
+  const profile = PROFILES[profileId];
+  const slugs: readonly string[] | null = profile.projects;
+  const projects = slugs ? data.proyectos.filter((project) => slugs.includes(project.slug)) : data.proyectos;
+
   return (
     <div className="min-h-screen bg-background pt-20 text-foreground">
       <Navbar />
 
-      <AboutSection descripcion={data.descripcion} fortalezas={data.fortalezas} enlaces={data.enlaces} />
+      <AboutSection profileId={profileId} fortalezas={data.fortalezas} enlaces={data.enlaces} />
       <SkillsSection skills={data.skills} />
-      <ProjectsSection proyectos={data.proyectos} />
+      <ProjectsSection key={profileId} proyectos={projects} />
       <EducationSection formacion={data.formacion} />
       <ExperienceSection experiencia={data.experiencia} />
       <ContactSection emailDestino={emailDestino} />

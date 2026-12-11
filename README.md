@@ -141,3 +141,13 @@ Estado actual:
 - `packageManager` quedó fijado en [package.json].
 - Sigue existiendo una observación transitiva conocida en el árbol de `next` relacionada con `postcss`, por lo que conviene volver a revisar `pnpm audit` al actualizar Next.
 
+
+## Perfiles profesionales
+
+- `/`: Full Stack, el perfil inicial.
+- `/cloud/` y `/ciberseguridad/`: accesos directos que filtran el catálogo por perfil.
+- La apariencia se elige aparte y no cambia al navegar entre perfiles.
+- El CV público Full Stack está en `public/cv/full-stack.pdf`. Su fuente imprimible es `public/cv/full-stack.html`. Para actualizarlo, editar el HTML y guardar su impresión en A4 sin encabezados ni pies del navegador. No copiar referencias privadas ni dar acceso público a los CV de trabajo.
+- Digital Banking Platform tiene una ficha pública con datos ficticios, sin enlazar su repositorio privado ni anunciar una demo pública.
+
+Con `NEXT_PUBLIC_BASE_PATH=/mi-portafolio pnpm build` se reproduce la ruta de GitHub Pages. Ejecutar `node scripts/check-export.mjs` para verificar que el export contiene los tres perfiles, el CV público y la ficha sin enlaces privados.
