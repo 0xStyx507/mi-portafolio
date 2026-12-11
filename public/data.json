@@ -32,77 +32,102 @@
     "full-stack": [
       {
         "titulo": "Integración de APIs",
-        "enfoque": "Contratos y flujos de punta a punta",
-        "descripcion": "Conecto interfaces web y servicios mediante APIs REST. Defino contratos, valido datos y manejo autenticación, errores y pruebas de integración.",
+        "enfoque": "Contratos y clientes",
+        "descripcion": "Diseño y documento APIs; conecto clientes web y móviles con el backend y valido datos, autenticación y respuestas de error.",
         "herramientas": [
           "REST",
-          "OpenAPI / Swagger",
-          "Postman",
-          "APIs autenticadas"
+          "OpenAPI",
+          "Validación de datos",
+          "Contratos compartidos"
         ]
       },
       {
         "titulo": "Modelado de dominio (DDD)",
-        "enfoque": "Reglas de negocio y módulos",
-        "descripcion": "Aplico principios de diseño guiado por el dominio para separar identidad, tickets y operaciones. Por ejemplo, las reglas de acceso a un ticket no se mezclan con su flujo de estados.",
+        "enfoque": "Arquitectura y reglas de negocio",
+        "descripcion": "Aplico principios de DDD para dividir el sistema por dominios, separar reglas de acceso y transiciones, y modelar estados y operaciones sensibles.",
         "herramientas": [
-          "DDD",
           "Dominios",
-          "Reglas de negocio",
-          "Arquitectura modular"
+          "Monolito modular",
+          "Flujos de estado",
+          "Idempotencia"
         ]
       },
       {
         "titulo": "Programación orientada a objetos (POO)",
         "enfoque": "Diseño mantenible",
-        "descripcion": "Uso clases, interfaces y encapsulación para separar responsabilidades y facilitar pruebas. Java y Spring Boot son un ejemplo de este enfoque en mis proyectos.",
+        "descripcion": "Separo responsabilidades con clases, interfaces y composición. Encapsulo reglas de negocio para poder probarlas sin depender de la interfaz.",
         "herramientas": [
-          "Java",
-          "Spring Boot",
+          "Encapsulación",
           "Interfaces",
-          "Composición"
+          "Composición",
+          "Java / Spring Boot"
         ]
       },
       {
-        "titulo": "Frontend y experiencia de usuario",
-        "enfoque": "Flujos conectados a datos",
-        "descripcion": "Construyo interfaces reutilizables con formularios, estados de carga y retroalimentación cuando una operación falla.",
+        "titulo": "Interfaces web y móviles",
+        "enfoque": "Experiencia de punta a punta",
+        "descripcion": "Construyo interfaces adaptables, formularios y componentes reutilizables, con estados de carga y error y navegación según los permisos.",
         "herramientas": [
-          "TypeScript",
           "React",
           "Next.js",
-          "Vite"
+          "Expo",
+          "Accesibilidad",
+          "Formularios"
         ]
       },
       {
-        "titulo": "Backend y persistencia",
-        "enfoque": "Servicios, consultas y consistencia",
-        "descripcion": "Construyo servicios con TypeScript, Java y Go. Integro almacenamiento relacional y documental y valido casos como reintentos sin duplicar movimientos.",
+        "titulo": "Servicios y persistencia",
+        "enfoque": "Datos y consistencia",
+        "descripcion": "Construyo servicios en TypeScript, Java y Go. Modelo datos relacionales y documentales, versiono cambios de esquema y separo la fuente de verdad de la caché.",
         "herramientas": [
-          "NestJS",
+          "TypeScript / NestJS",
+          "Java / Spring Boot",
           "Go",
-          "PostgreSQL",
-          "MongoDB",
-          "Redis"
+          "SQL / NoSQL",
+          "Migraciones"
         ]
       },
       {
-        "titulo": "Pruebas de extremo a extremo",
-        "enfoque": "Comportamiento verificable",
-        "descripcion": "Valido flujos reales de interfaz a API y persistencia, además de permisos entre roles y escenarios de recuperación.",
+        "titulo": "Sistemas en tiempo real y asíncronos",
+        "enfoque": "Coordinación y recuperación",
+        "descripcion": "Integro eventos, WebSockets, colas y trabajos en segundo plano. Manejo reconexión, recuperación del historial y reintentos sin repetir efectos.",
         "herramientas": [
+          "WebSockets",
+          "Redis",
+          "Colas y workers",
+          "Reintentos",
+          "Recuperación"
+        ]
+      },
+      {
+        "titulo": "Seguridad aplicada al producto",
+        "enfoque": "Identidad y operaciones sensibles",
+        "descripcion": "Integro autenticación y permisos en frontend y backend. Aplico confirmación explícita a operaciones delicadas, incluidas las expuestas mediante MCP.",
+        "herramientas": [
+          "Sesiones",
+          "MFA",
+          "Autorización por recurso",
+          "MCP"
+        ]
+      },
+      {
+        "titulo": "Pruebas y calidad",
+        "enfoque": "Comportamiento verificable",
+        "descripcion": "Valido reglas del dominio, contratos, persistencia y flujos web y móviles en entornos aislados. Incluyo escenarios de concurrencia, roles y fallos de conexión.",
+        "herramientas": [
+          "Pruebas unitarias",
+          "Integración",
+          "E2E",
           "Chromium",
-          "Playwright",
-          "Jest",
-          "GitHub Actions"
+          "Emulador Android"
         ]
       }
     ],
     "cloud": [
       {
         "titulo": "Operación en AWS",
-        "enfoque": "Despliegues y estabilidad",
-        "descripcion": "Experiencia en despliegue y seguimiento de aplicaciones, verificación de salud y diagnóstico por logs y eventos.",
+        "enfoque": "Despliegue y estabilidad",
+        "descripcion": "Experiencia profesional en liberaciones, revisión de salud y diagnóstico a partir de logs y eventos. Distingo esa experiencia de los laboratorios y los proyectos sin despliegue real.",
         "herramientas": [
           "ECS",
           "ECR",
@@ -111,30 +136,42 @@
         ]
       },
       {
-        "titulo": "Contenedores y CI/CD",
-        "enfoque": "Entornos reproducibles",
-        "descripcion": "Automatizo compilación, pruebas y verificaciones de entrega. Uso Docker Compose para integrar servicios y repetir validaciones con datos de prueba.",
+        "titulo": "Contenedores y entornos reproducibles",
+        "enfoque": "Composición y configuración",
+        "descripcion": "Levanto entornos con API, frontend, workers y bases de datos aisladas. Configuro redes, variables, volúmenes, proxy inverso y comprobaciones de disponibilidad.",
         "herramientas": [
           "Docker",
           "Docker Compose",
-          "GitHub Actions"
+          "Nginx",
+          "Health y readiness checks"
+        ]
+      },
+      {
+        "titulo": "CI/CD y publicación",
+        "enfoque": "Calidad de entrega",
+        "descripcion": "Automatizo lint, tipos, pruebas de integración y build; genero artefactos y publico sitios estáticos mediante pipelines con controles verificables.",
+        "herramientas": [
+          "GitHub Actions",
+          "Pipelines",
+          "Artefactos",
+          "GitHub Pages"
         ]
       },
       {
         "titulo": "Automatización operativa",
-        "enfoque": "Validación y recuperación",
-        "descripcion": "Automatizo tareas de despliegue, verificaciones previas y posteriores al cambio y documentación de procedimientos de rollback.",
+        "enfoque": "Cambios y recuperación",
+        "descripcion": "Automatizo tareas de despliegue y comprobaciones antes y después de publicar. Documento procedimientos, diagnostico incidencias y valido rollback sin borrar datos.",
         "herramientas": [
           "AWS CLI",
           "PowerShell",
-          "Health checks",
+          "Runbooks",
           "Rollback"
         ]
       },
       {
         "titulo": "Infraestructura como código",
         "enfoque": "Práctica y validación",
-        "descripcion": "Valido configuraciones con Terraform y pruebo integraciones S3/SQS en local con Floci; esas pruebas no son un despliegue en AWS.",
+        "descripcion": "Valido configuraciones de Terraform para servicios de AWS y pruebo integraciones S3/SQS en local con Floci. Esas pruebas no aprovisionaron recursos reales.",
         "herramientas": [
           "Terraform",
           "Floci",
@@ -143,13 +180,26 @@
         ]
       },
       {
+        "titulo": "Observabilidad y rendimiento",
+        "enfoque": "Diagnóstico técnico",
+        "descripcion": "Instrumento métricas, logs y trazas; ejercito flujos HTTP y WebSocket con pruebas cortas de carga. No presento esas mediciones como capacidad de producción.",
+        "herramientas": [
+          "Prometheus",
+          "OpenTelemetry",
+          "Grafana",
+          "Loki",
+          "k6"
+        ]
+      },
+      {
         "titulo": "Seguridad en la entrega",
-        "enfoque": "Controles dentro del pipeline",
-        "descripcion": "Uso análisis de dependencias y contenedores para detectar riesgos antes de una liberación.",
+        "enfoque": "Riesgo de dependencias y configuración",
+        "descripcion": "Escaneo imágenes y dependencias, verifico hallazgos en CI y protejo la configuración para que un entorno de prueba sea reproducible sin exponer secretos.",
         "herramientas": [
           "Trivy",
           "Dependabot",
-          "CI/CD"
+          "govulncheck",
+          "Variables de entorno"
         ]
       }
     ],
@@ -157,7 +207,7 @@
       {
         "titulo": "Monitoreo y análisis de eventos",
         "enfoque": "Investigación y triage",
-        "descripcion": "Reviso logs, eventos de aplicaciones e incidencias. Busco evidencia, identifico qué requiere escalamiento y documento hallazgos.",
+        "descripcion": "Reviso logs, auditoría y eventos de servicio con su contexto. Separo evidencia de hipótesis y documento hallazgos que requieren validación o escalamiento.",
         "herramientas": [
           "Análisis de logs",
           "CloudWatch",
@@ -168,34 +218,71 @@
       {
         "titulo": "Seguridad de aplicaciones y APIs",
         "enfoque": "Validación de controles",
-        "descripcion": "Reviso autenticación, validación de entradas, sesiones y acceso a recursos desde la interfaz hasta la API.",
+        "descripcion": "Aplico validación de entradas y adjuntos, límites de consumo y controles de origen y protección contra solicitudes no autorizadas.",
         "herramientas": [
           "OWASP",
-          "Postman",
-          "JWT",
-          "Seguridad REST"
+          "Validación de entradas",
+          "CSRF / CORS",
+          "Rate limiting",
+          "Adjuntos"
         ]
       },
       {
-        "titulo": "Identidad y control de acceso",
-        "enfoque": "Permisos y trazabilidad",
-        "descripcion": "Valido MFA, autorización por rol y por recurso y separación entre comentarios públicos y notas internas.",
+        "titulo": "Identidad, autenticación y sesiones",
+        "enfoque": "Protección de credenciales y acceso",
+        "descripcion": "Implemento y valido MFA, contraseñas con hash, sesiones con cookies seguras y rotación o revocación de credenciales de sesión.",
         "herramientas": [
           "MFA",
-          "RBAC",
-          "Autorización por recurso",
-          "Auditoría"
+          "JWT",
+          "Cookies HttpOnly",
+          "Argon2id / BCrypt",
+          "Rotación"
         ]
       },
       {
-        "titulo": "Seguridad en CI/CD",
-        "enfoque": "Análisis y validación",
-        "descripcion": "Integro escaneo de dependencias y contenedores y reviso los resultados de pruebas dinámicas contra entornos de prueba.",
+        "titulo": "Autorización y operaciones sensibles",
+        "enfoque": "Protección por rol y recurso",
+        "descripcion": "Separo permisos por rol, recurso y pertenencia. Pruebo qué acciones quedan bloqueadas y exijo confirmación explícita en operaciones sensibles.",
+        "herramientas": [
+          "RBAC",
+          "Autorización por recurso",
+          "Aislamiento",
+          "Confirmación explícita"
+        ]
+      },
+      {
+        "titulo": "Auditoría y protección de datos",
+        "enfoque": "Trazabilidad sin exposición",
+        "descripcion": "Registro acciones críticas, separo datos internos de la interfaz pública y reduzco la exposición de información sensible en logs y entornos de prueba.",
+        "herramientas": [
+          "Auditoría",
+          "Sanitización de logs",
+          "Datos ficticios",
+          "Separación de datos"
+        ]
+      },
+      {
+        "titulo": "Vulnerabilidades y DevSecOps",
+        "enfoque": "Controles en el pipeline",
+        "descripcion": "Reviso dependencias, imágenes y código. Valido correcciones con compilación y pruebas; mantengo análisis dinámicos de laboratorio como evidencia, no como garantía de cobertura.",
         "herramientas": [
           "Trivy",
-          "OWASP ZAP",
           "Dependabot",
-          "GitHub Actions"
+          "govulncheck",
+          "gosec",
+          "OWASP ZAP"
+        ]
+      },
+      {
+        "titulo": "Validación de seguridad",
+        "enfoque": "Pruebas reproducibles y negativas",
+        "descripcion": "Compruebo límites de permisos, fallos de autenticación y consistencia ante reintentos, con sesiones separadas y entornos de prueba aislados.",
+        "herramientas": [
+          "Pruebas negativas",
+          "Postman",
+          "Chromium",
+          "Entornos efímeros",
+          "Idempotencia"
         ]
       }
     ]

@@ -28,15 +28,32 @@ for (const slug of ["secure-service-desk", "developer-community-platform", "real
 }
 console.log("Cuatro casos de estudio estáticos verificados.");
 
-const primarySkills = {
-  "full-stack": ["Integración de APIs", "Modelado de dominio (DDD)", "Programación orientada a objetos (POO)"],
-  cloud: ["Operación en AWS", "Contenedores y CI/CD"],
-  ciberseguridad: ["Monitoreo y análisis de eventos", "Seguridad de aplicaciones y APIs"],
+const skillCoverage = {
+  "full-stack": [
+    "Integración de APIs",
+    "Modelado de dominio (DDD)",
+    "Programación orientada a objetos (POO)",
+    "Sistemas en tiempo real y asíncronos",
+    "Pruebas y calidad"
+  ],
+  "cloud": [
+    "Operación en AWS",
+    "CI/CD y publicación",
+    "Infraestructura como código",
+    "Observabilidad y rendimiento"
+  ],
+  "ciberseguridad": [
+    "Monitoreo y análisis de eventos",
+    "Autorización y operaciones sensibles",
+    "Auditoría y protección de datos",
+    "Vulnerabilidades y DevSecOps"
+  ]
 };
-for (const [profile, expected] of Object.entries(primarySkills)) {
+for (const [profile, expected] of Object.entries(skillCoverage)) {
   const groups = data.skills?.[profile];
   assert.ok(Array.isArray(groups), `Faltan habilidades de ${profile}`);
-  assert.deepEqual(groups.slice(0, expected.length).map(({ titulo }) => titulo), expected);
-  assert.equal(new Set(groups.map(({ titulo }) => titulo)).size, groups.length);
+  const titles = new Set(groups.map(({ titulo }) => titulo));
+  assert.equal(titles.size, groups.length);
+  for (const title of expected) assert.ok(titles.has(title), `Falta "${title}" en ${profile}`);
 }
 console.log("Habilidades distintas por perfil verificadas.");
