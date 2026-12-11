@@ -31,8 +31,8 @@ console.log("Cuatro casos de estudio estáticos verificados.");
 const skillCoverage = {
   "full-stack": [
     "Diseño, desarrollo e integración de APIs",
-    "Arquitectura de software y DDD",
-    "Programación orientada a objetos (POO)",
+    "Arquitectura modular y distribuida",
+    "Diseño de código mantenible",
     "Sistemas en tiempo real y asíncronos",
     "Pruebas y calidad"
   ],
@@ -81,4 +81,4 @@ assert.ok(api.descripcion.includes("implemento"));
 for (const tag of ["Microservicios", "Despliegue multiimagen", "Diseño multizona"]) {
   assert.ok(architecture.herramientas.includes(tag), `Falta ${tag}`);
 }
-assert.ok(oop.herramientas.includes("Inyección de dependencias"));
+assert.ok(oop.herramientas.includes("POO") && oop.herramientas.includes("Inyección de dependencias"));

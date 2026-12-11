@@ -20,27 +20,27 @@
         ]
       },
       {
-        "titulo": "Arquitectura de software y DDD",
-        "enfoque": "Dominios, servicios y despliegue",
-        "descripcion": "Modelo reglas de negocio con principios de DDD y organizo aplicaciones como monolitos modulares o microservicios. Empaqueto componentes en imágenes de contenedor independientes y diseño su distribución multizona para mejorar la disponibilidad.",
+        "titulo": "Arquitectura modular y distribuida",
+        "enfoque": "Límites de dominio y despliegue",
+        "descripcion": "Defino qué responsabilidades agrupar en un monolito modular y cuáles separar en microservicios. Uso DDD para delimitar dominios, empaqueto componentes en imágenes independientes y diseño su distribución multizona para mejorar la disponibilidad.",
         "herramientas": [
           "DDD",
-          "Monolitos modulares",
+          "Monolito modular",
           "Microservicios",
           "Despliegue multiimagen",
           "Diseño multizona"
         ]
       },
       {
-        "titulo": "Programación orientada a objetos (POO)",
-        "enfoque": "Componentes que se pueden probar y mantener",
-        "descripcion": "Diseño servicios con responsabilidades claras. Encapsulo reglas de negocio y uso interfaces, composición e inyección de dependencias para probarlas sin depender de la interfaz gráfica ni de la base de datos.",
+        "titulo": "Diseño de código mantenible",
+        "enfoque": "POO y lógica de negocio comprobable",
+        "descripcion": "Encapsulo reglas de negocio y separo la lógica del acceso a datos y de la interfaz gráfica. Uso interfaces, composición e inyección de dependencias para probar cada servicio sin levantar toda la aplicación.",
         "herramientas": [
+          "POO",
           "Encapsulación",
-          "Interfaces",
-          "Composición",
+          "Interfaces y composición",
           "Inyección de dependencias",
-          "Java / Spring Boot"
+          "Pruebas aisladas"
         ]
       },
       {
