@@ -7,9 +7,12 @@ for (const page of ["index.html", "cloud/index.html", "ciberseguridad/index.html
 }
 
 const data = JSON.parse(await artifact("data.json"));
+const bankingRepo = "https://github.com/0xStyx507/digital-banking-platform-public";
+const detectionRepo = "https://github.com/0xStyx507/detection-engineering-lab-public";
+const privateRepoLink = /github\.com\/0xStyx507\/(?:digital-banking-platform|detection-engineering-lab)(?!-public)/i;
 const banking = data.proyectos.find((project) => project.slug === "digital-banking-platform");
 assert.ok(banking?.featured && banking.visible !== false, "La ficha de banca debe ser visible");
-assert.equal(banking.repositoryUrl, undefined, "La ficha de banca no debe vincular el repositorio privado");
+assert.equal(banking.repositoryUrl, bankingRepo, "La ficha de banca solo debe vincular la versión pública");
 assert.equal(banking.demoUrl, undefined, "La ficha de banca no tiene demo pública");
 assert.equal(banking.documentationUrl, undefined, "La ficha de banca no debe enlazar documentación privada");
 assert.ok(!data.enlaces.some(({ url }) => url.includes("docs.google.com")), "Usar únicamente el CV público del sitio");
@@ -22,19 +25,20 @@ const detectionSlug = "detection-engineering-lab";
 const detectionDemo = "https://detection-lab-demo-0xstyx507.famouswallaby5.chatgpt.site/";
 const detection = data.proyectos.find(({ slug }) => slug === detectionSlug);
 assert.equal(detection?.demoUrl, detectionDemo);
-assert.equal(detection?.repositoryUrl, undefined);
+assert.equal(detection?.repositoryUrl, detectionRepo);
 assert.equal(detection?.documentationUrl, undefined);
 
 for (const slug of ["secure-service-desk", "developer-community-platform", "real-time-operations-center", "digital-banking-platform", detectionSlug]) {
-  const html = await artifact(`proyectos/${slug}/index.html`);
+  const html = (await artifact(`proyectos/${slug}/index.html`)).toString();
+  assert.ok(!privateRepoLink.test(html) && !/hypernova/i.test(html), `Referencia privada en ${slug}`);
   assert.ok(html.includes("Qué validé") && html.includes("Qué puedes probar"), `Caso incompleto: ${slug}`);
   if (slug === detectionSlug) {
     assert.ok(html.includes(`href="${detectionDemo}"`) && html.includes("datos ficticios"));
-    assert.ok(!html.includes("Ver repositorio público") && !html.includes("Ver evidencia en GitHub Actions"));
+    assert.ok(html.includes(`href="${detectionRepo}"`) && !html.includes("Ver evidencia en GitHub Actions"));
   }
   if (slug === "digital-banking-platform") {
-    assert.ok(!html.includes("github.com/0xStyx507/digital-banking-platform") && !/hypernova/i.test(html.toString()));
-    assert.ok(!html.includes("Abrir demo simulada") && !html.includes("Ver repositorio público"));
+    assert.ok(html.includes(`href="${bankingRepo}"`) && html.includes("datos ficticios en memoria") && html.includes("No hay demo alojada"));
+    assert.ok(!html.includes("Abrir demo simulada"));
   }
 }
 console.log("Cinco casos de estudio estáticos verificados.");
@@ -83,6 +87,9 @@ for (const [route, profile, title] of [
   assert.ok(text.indexOf('id="skills"') > 0 && text.indexOf('id="skills"') < text.indexOf('id="proyectos"'), `Orden incorrecto: ${route}`);
   if (profile === "Ciberseguridad") assert.ok(text.includes("Real-Time Operations Center"), "Falta el caso de tiempo real en Ciberseguridad");
   assert.equal(text.includes("Detection Engineering Lab"), profile === "Ciberseguridad");
+  assert.equal(text.includes(`href="${detectionRepo}"`), profile === "Ciberseguridad");
+  assert.ok(text.includes(`href="${bankingRepo}"`), `Falta el repositorio público de banca: ${route}`);
+  assert.ok(!privateRepoLink.test(html), `Referencia privada en ${route}`);
   if (profile === "Ciberseguridad") {
     assert.ok(text.includes(`href="${detectionDemo}"`));
     assert.ok(text.includes(`href="/mi-portafolio/proyectos/${detectionSlug}/"`) || text.includes(`href="/proyectos/${detectionSlug}/"`));
