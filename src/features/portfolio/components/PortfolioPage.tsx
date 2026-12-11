@@ -35,8 +35,8 @@ export default function PortfolioPage({
       <Navbar />
 
       <AboutSection profileId={profileId} enlaces={data.enlaces} />
-      <ProjectsSection key={profileId} proyectos={projects} />
       <SkillsSection skills={data.skills[profileId]} profileLabel={profile.label} />
+      <ProjectsSection key={profileId} proyectos={projects} />
       <EducationSection formacion={data.formacion} />
       <ExperienceSection experiencia={data.experiencia} />
       <ContactSection emailDestino={emailDestino} />
