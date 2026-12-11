@@ -1,5 +1,5 @@
-import PortfolioPage from "../features/portfolio/components/PortfolioPage";
+import PortfolioRoute from "../features/portfolio/components/PortfolioRoute";
 
 export default function Home(): React.ReactElement {
-  return <PortfolioPage />;
+  return <PortfolioRoute />;
 }

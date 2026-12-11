@@ -10,35 +10,15 @@ import ContactSection from "../../../components/ContactSection";
 import FooterSection from "../../../components/FooterSection";
 import SkillsSection from "../../../components/SkillsSection";
 import { PROFILE_PROJECT_SUMMARIES, PROFILES, type ProfileId } from "../content/profiles";
-import { TEXTS } from "../content/copy";
-import { usePortfolioData } from "../hooks/usePortfolioData";
+import type { PortfolioData } from "../model/types";
 
-export default function PortfolioPage({ profileId = "full-stack" }: { profileId?: ProfileId }): React.ReactElement {
-  const { data, loading, error, retry } = usePortfolioData();
-
-  if (loading) {
-    return (
-      <main className="flex min-h-screen items-center justify-center" role="status" aria-live="polite">
-        {TEXTS.LOADING}
-      </main>
-    );
-  }
-
-  if (error || !data) {
-    return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-5 px-6 text-center" role="alert">
-        <p>{TEXTS.ERROR_LOADING}</p>
-        <button
-          type="button"
-          onClick={retry}
-          className="border-2 border-border bg-primary px-5 py-3 text-sm font-bold uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-        >
-          Reintentar
-        </button>
-      </main>
-    );
-  }
-
+export default function PortfolioPage({
+  profileId,
+  data,
+}: {
+  profileId: ProfileId;
+  data: PortfolioData;
+}): React.ReactElement {
   const emailDestino =
     data.enlaces.find((enlace) => enlace.url.startsWith("mailto:"))?.url.replace("mailto:", "") ??
     "";
