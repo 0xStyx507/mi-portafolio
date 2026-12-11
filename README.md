@@ -156,3 +156,9 @@ Los proyectos destacados con una ficha técnica tienen su propia URL bajo `/proy
 - `master`: rama principal y única fuente del despliegue de GitHub Pages.
 - `construction`: rama permanente de trabajo. Abrir cada PR desde aquí hacia `master`.
 - Integrar mediante merge tras CI verde. Después, actualizar `construction` por fast-forward desde `master`, sin borrarla ni crear ramas por cambio.
+
+## Ensayo aislado de restauración de Pages
+
+El flujo **Static Pages rollback rehearsal** corre en los PR que cambian este ensayo o sus verificaciones, y también se puede ejecutar manualmente con un SHA base. Compila y valida las revisiones base y candidata con la ruta de Pages. Requiere que los tres CV públicos exportados sean idénticos a los PDF versionados en ambas revisiones.
+
+En un directorio temporal instala un ZIP de salida estática con lista permitida y manifiesto SHA-256, altera de forma deliberada el HTML inicial de la candidata y comprueba que la verificación falla. Después recupera los bytes exactos del paquete base y verifica por HTTP local los perfiles, casos, assets JS/CSS y PDF. La prueba recupera una compilación base validada, **no** un artefacto descargado de Pages. No publica, no altera el sitio en vivo y no usa AWS.

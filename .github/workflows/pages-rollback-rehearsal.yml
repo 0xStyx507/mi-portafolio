@@ -1,0 +1,60 @@
+name: Static Pages rollback rehearsal
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - ".github/workflows/pages-rollback-rehearsal.yml"
+      - "scripts/check-export.mjs"
+      - "scripts/rehearse-pages-rollback.py"
+  workflow_dispatch:
+    inputs:
+      baseline_commit:
+        description: Baseline commit SHA (defaults to the selected revision)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_PUBLIC_BASE_PATH: /mi-portafolio
+    steps:
+      - name: Checkout baseline
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || inputs.baseline_commit || github.sha }}
+          path: baseline
+          persist-credentials: false
+      - name: Checkout candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+          package_json_file: candidate/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.0"
+      - name: Build and check baseline
+        working-directory: baseline
+        run: |
+          git rev-parse HEAD
+          pnpm install --frozen-lockfile
+          pnpm build
+          node scripts/check-export.mjs
+      - name: Build candidate
+        working-directory: candidate
+        run: |
+          git rev-parse HEAD
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Rehearse static recovery without contacting GitHub Pages
+        run: python3 candidate/scripts/rehearse-pages-rollback.py baseline candidate
