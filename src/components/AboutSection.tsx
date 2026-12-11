@@ -12,7 +12,7 @@ interface AboutSectionProps {
 
 export default function AboutSection({ profileId, fortalezas, enlaces, id = "about" }: AboutSectionProps): React.ReactElement {
     const profile = PROFILES[profileId];
-    const cvPath = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/cv/full-stack.pdf`;
+    const cvPath = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/cv/${profile.cv}`;
     const enlacesValidos = enlaces.filter((enlace) => enlace.url && enlace.url !== '#');
 
     return (
@@ -34,11 +34,9 @@ export default function AboutSection({ profileId, fortalezas, enlaces, id = "abo
                         </p>
 
                         <div className="flex flex-wrap gap-4">
-                            {profileId === "full-stack" && (
-                                <a href={cvPath} download className="inline-flex items-center border-2 border-border bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-accent hover:text-accent-foreground">
-                                    Descargar CV Full Stack (PDF)
-                                </a>
-                            )}
+                            <a href={cvPath} download className="inline-flex items-center border-2 border-border bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-accent hover:text-accent-foreground">
+                                Descargar CV {profile.label} (PDF)
+                            </a>
                             {enlacesValidos.map((enlace, index) => (
                                 <a
                                     key={`${enlace.label}-${index}`}
@@ -59,7 +57,7 @@ export default function AboutSection({ profileId, fortalezas, enlaces, id = "abo
                         </p>
                         <ul className="space-y-4 text-base leading-7 text-muted-foreground">
                             <li><span className="font-bold text-foreground">Rol profesional:</span> {profile.title}</li>
-                            <li><span className="font-bold text-foreground">Foco de crecimiento:</span> {profile.projectContext}</li>
+                            <li><span className="font-bold text-foreground">Qué muestran los proyectos:</span> {profile.projectContext}</li>
                             <li><span className="font-bold text-foreground">Forma de trabajo:</span> desarrollo, validación y documentación.</li>
                         </ul>
                     </aside>

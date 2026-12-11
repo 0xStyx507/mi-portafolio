@@ -9,7 +9,7 @@ import ExperienceSection from "../../../components/ExperienceSection";
 import ContactSection from "../../../components/ContactSection";
 import FooterSection from "../../../components/FooterSection";
 import SkillsSection from "../../../components/SkillsSection";
-import { PROFILES, type ProfileId } from "../content/profiles";
+import { PROFILE_PROJECT_SUMMARIES, PROFILES, type ProfileId } from "../content/profiles";
 import { TEXTS } from "../content/copy";
 import { usePortfolioData } from "../hooks/usePortfolioData";
 
@@ -45,7 +45,10 @@ export default function PortfolioPage({ profileId = "full-stack" }: { profileId?
 
   const profile = PROFILES[profileId];
   const slugs: readonly string[] | null = profile.projects;
-  const projects = slugs ? data.proyectos.filter((project) => slugs.includes(project.slug)) : data.proyectos;
+  const summaries = PROFILE_PROJECT_SUMMARIES[profileId];
+  const projects = data.proyectos
+    .filter((project) => !slugs || slugs.includes(project.slug))
+    .map((project) => ({ ...project, summary: summaries[project.slug] ?? project.summary }));
 
   return (
     <div className="min-h-screen bg-background pt-20 text-foreground">

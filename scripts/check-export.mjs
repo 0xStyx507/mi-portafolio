@@ -13,5 +13,7 @@ assert.equal(banking.repositoryUrl, undefined, "La ficha de banca no debe vincul
 assert.equal(banking.demoUrl, undefined, "La ficha de banca no tiene demo pública");
 assert.equal(banking.documentationUrl, undefined, "La ficha de banca no debe enlazar documentación privada");
 assert.ok(!data.enlaces.some(({ url }) => url.includes("docs.google.com")), "Usar únicamente el CV público del sitio");
-assert.equal((await artifact("cv/full-stack.pdf")).subarray(0, 5).toString(), "%PDF-");
-console.log("Rutas de los perfiles, ficha de banca y PDF público verificados.");
+for (const cv of ["full-stack", "cloud", "ciberseguridad"]) {
+  assert.equal((await artifact(`cv/${cv}.pdf`)).subarray(0, 5).toString(), "%PDF-", `CV inválido: ${cv}`);
+}
+console.log("Rutas de los perfiles, ficha de banca y tres CV públicos verificados.");
