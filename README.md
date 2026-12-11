@@ -151,3 +151,7 @@ Estado actual:
 - Digital Banking Platform tiene una ficha pública con datos ficticios, sin enlazar su repositorio privado ni anunciar una demo pública.
 
 Con `NEXT_PUBLIC_BASE_PATH=/mi-portafolio pnpm build` se reproduce la ruta de GitHub Pages. Ejecutar `node scripts/check-export.mjs` para verificar que el export contiene los tres perfiles, los tres CV públicos y la ficha sin enlaces privados.
+
+## Casos de estudio
+
+Los proyectos destacados con una ficha técnica tienen su propia URL bajo `/proyectos/<slug>/`. El catálogo aporta el título, el stack y los enlaces; las fichas añaden contribución, recorrido, evidencia y límites. Solo se exportan fichas de proyectos destacados y visibles. Digital Banking no expone enlaces privados ni una demo.
