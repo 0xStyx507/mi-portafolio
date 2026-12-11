@@ -54,7 +54,7 @@ export default function PortfolioPage({ profileId = "full-stack" }: { profileId?
     <div className="min-h-screen bg-background pt-20 text-foreground">
       <Navbar />
 
-      <AboutSection profileId={profileId} fortalezas={data.fortalezas} enlaces={data.enlaces} />
+      <AboutSection profileId={profileId} fortalezas={data.fortalezas[profileId]} enlaces={data.enlaces} />
       <SkillsSection skills={data.skills[profileId]} profileLabel={profile.label} />
       <ProjectsSection key={profileId} proyectos={projects} />
       <EducationSection formacion={data.formacion} />

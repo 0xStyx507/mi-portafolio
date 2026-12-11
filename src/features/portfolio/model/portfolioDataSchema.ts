@@ -101,7 +101,11 @@ export function validatePortfolioData(value: unknown): PortfolioData {
     throw new Error("Portfolio identity fields are invalid");
   }
 
-  if (!Array.isArray(value.fortalezas) || !value.fortalezas.every(isTechnicalStrength)) {
+  const strengths = value.fortalezas;
+  if (!isRecord(strengths) || !Object.keys(PROFILES).every((id) => {
+    const cards = strengths[id];
+    return Array.isArray(cards) && cards.length > 0 && cards.every(isTechnicalStrength);
+  })) {
     throw new Error("Portfolio technical strengths are invalid");
   }
 

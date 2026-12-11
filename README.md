@@ -155,3 +155,9 @@ Con `NEXT_PUBLIC_BASE_PATH=/mi-portafolio pnpm build` se reproduce la ruta de Gi
 ## Casos de estudio
 
 Los proyectos destacados con una ficha técnica tienen su propia URL bajo `/proyectos/<slug>/`. El catálogo aporta el título, el stack y los enlaces; las fichas añaden contribución, recorrido, evidencia y límites. Solo se exportan fichas de proyectos destacados y visibles. Digital Banking no expone enlaces privados ni una demo.
+
+## Flujo de ramas
+
+- `master`: rama principal y única fuente del despliegue de GitHub Pages.
+- `construction`: rama permanente de trabajo. Abrir cada PR desde aquí hacia `master`.
+- Integrar mediante merge tras CI verde. Después, actualizar `construction` por fast-forward desde `master`, sin borrarla ni crear ramas por cambio.
