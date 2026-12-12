@@ -108,3 +108,13 @@ for (const tag of ["Microservicios", "Despliegue multiimagen", "Diseño multizon
   assert.ok(architecture.herramientas.includes(tag), `Falta ${tag}`);
 }
 assert.ok(oop.herramientas.includes("POO") && oop.herramientas.includes("Inyección de dependencias"));
+
+for (const palette of ["normal", "oscuro", "amber-terminal", "cyber-magenta", "averno"]) {
+  const svg = (await artifact(`brand/${palette}.svg`)).toString();
+  assert.ok(svg.includes('viewBox="0 0 64 64"') && svg.includes("0xStyx507"), `Portal inválido: ${palette}`);
+}
+for (const page of ["index.html", "cloud/index.html", "ciberseguridad/index.html", "proyectos/secure-service-desk/index.html"]) {
+  const html = (await artifact(page)).toString();
+  assert.match(html, /<link rel="icon" href="(?:\/mi-portafolio)?\/brand\/normal\.svg"/, `Falta el favicon inicial en ${page}`);
+}
+console.log("Portal exportado para las cinco apariencias y favicon inicial verificado.");

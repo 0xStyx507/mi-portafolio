@@ -20,6 +20,10 @@ CASES = (
 PUBLIC_FILES = {
     "404.html", "404/index.html", "data.json", "assets/money-free-flex-logo.png",
 }
+BRAND_FILES = {
+    f"brand/{name}.svg"
+    for name in ("normal", "oscuro", "amber-terminal", "cyber-magenta", "averno")
+}
 CVS = {f"cv/{name}.pdf" for name in ("ciberseguridad", "cloud", "full-stack")}
 ROUTES = ("", "ciberseguridad/", "cloud/", *(f"proyectos/{slug}/" for slug in CASES))
 REQUIRED = PUBLIC_FILES | CVS | {path + "index.html" for path in ROUTES} | {"_not-found/index.html"}
@@ -32,7 +36,7 @@ SITE_PATH = "/mi-portafolio/"
 def allowed(name: str) -> bool:
     parent, _, filename = name.rpartition("/")
     return (
-        name in REQUIRED
+        name in REQUIRED or name in BRAND_FILES
         or bool(NEXT_ASSET.fullmatch(name))
         or (parent in PAYLOAD_DIRS and bool(NEXT_PAYLOAD.fullmatch(filename)))
     )
@@ -111,7 +115,7 @@ def http_smoke(stage: Path, manifest: dict[str, str]) -> None:
                 raise ValueError("No se encontraron las referencias JS y CSS publicadas.")
             for url, name in [
                 *((path, path + "index.html") for path in ROUTES),
-                *((path, path) for path in sorted(CVS | static)),
+                *((path, path) for path in sorted(CVS | static | (BRAND_FILES & manifest.keys()))),
             ]:
                 client.request("GET", SITE_PATH + url)
                 response = client.getresponse()
@@ -126,6 +130,7 @@ def http_smoke(stage: Path, manifest: dict[str, str]) -> None:
 def rehearse(baseline_repo: Path, candidate_repo: Path) -> None:
     baseline, candidate = baseline_repo / "out", candidate_repo / "out"
     prior, next_release = snapshot(baseline), snapshot(candidate)
+    baseline_checker = baseline_repo / "scripts/check-export.mjs"
     current_checker = candidate_repo / "scripts/check-export.mjs"
     # The baseline workflow runs the baseline revision's own export checks
     # before this script. Its full snapshot is retained as the rollback target.
@@ -164,7 +169,7 @@ def rehearse(baseline_repo: Path, candidate_repo: Path) -> None:
 
         deploy_to_stage(base_zip, stage, prior)
         verify(stage, prior)
-        check_export(current_checker, stage)
+        check_export(baseline_checker, stage)
         http_smoke(stage, prior)
         print("PASS: Restauración exacta del paquete base y nueva verificación HTTP de rutas, JS/CSS y CV.", flush=True)
 
