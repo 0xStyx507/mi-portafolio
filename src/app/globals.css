@@ -257,6 +257,42 @@ html[data-palette="cyber-magenta"].dark {
   --glow-2: rgba(164, 60, 255, 0.18);
 }
 
+html[data-palette="averno"].dark {
+  --background: #100d0f;
+  --foreground: #fff0ef;
+  --card: #1c1417;
+  --card-foreground: #fff0ef;
+  --popover: #22171a;
+  --popover-foreground: #fff0ef;
+  --primary: #ff656b;
+  --primary-foreground: #18070b;
+  --secondary: #801e2c;
+  --secondary-foreground: #fff1ef;
+  --muted: #291c20;
+  --muted-foreground: #c8aeb2;
+  --accent: #ff8d83;
+  --accent-foreground: #18070b;
+  --destructive: #ff9fa5;
+  --border: #75323c;
+  --input: #170f12;
+  --ring: #ff8d83;
+  --chart-1: #ff656b;
+  --chart-2: #ff8d83;
+  --chart-3: #b82030;
+  --chart-4: #75323c;
+  --chart-5: #f8d5d2;
+  --sidebar: #1c1417;
+  --sidebar-foreground: #fff0ef;
+  --sidebar-primary: #ff656b;
+  --sidebar-primary-foreground: #18070b;
+  --sidebar-accent: #351a22;
+  --sidebar-accent-foreground: #fff0ef;
+  --sidebar-border: #75323c;
+  --sidebar-ring: #ff8d83;
+  --glow-1: rgba(248, 63, 72, 0.16);
+  --glow-2: rgba(184, 32, 48, 0.14);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

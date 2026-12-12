@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState, type ReactElement } from "react";
+import Image from "next/image";
+import { useAppearance } from "../AppearanceProvider";
+import { portalPath } from "../appearance";
 import PaletteToggle from "./PaletteToggle";
 import { CONFIG } from "../../features/portfolio/content/copy";
 
@@ -84,12 +87,14 @@ interface SiteTitleProps {
 }
 
 function SiteTitle({ className = "" }: SiteTitleProps): ReactElement {
+  const { appearance } = useAppearance();
   return (
     <div className={`flex min-w-0 items-center gap-2 sm:gap-3 ${className}`}>
-      <span className="section-label">AB_90</span>
-      <h1 className="title-display min-w-0 truncate text-lg text-primary transition-colors duration-300 hover:text-accent sm:text-xl md:text-2xl">
-        Abdiel Bernal
-      </h1>
+      <Image src={portalPath(appearance)} alt="" width={36} height={36} className="shrink-0" />
+      <div className="min-w-0">
+        <h1 className="title-display truncate text-base text-foreground sm:text-lg">Abdiel Bernal</h1>
+        <span className="mt-1 block truncate font-mono text-[0.69rem] leading-none text-primary">0xStyx507</span>
+      </div>
     </div>
   );
 }
