@@ -162,3 +162,16 @@ Los proyectos destacados con una ficha técnica tienen su propia URL bajo `/proy
 El flujo **Static Pages rollback rehearsal** corre en los PR que cambian este ensayo o sus verificaciones, y también se puede ejecutar manualmente con un SHA base. Compila y valida las revisiones base y candidata con la ruta de Pages. Requiere que los tres CV públicos exportados sean idénticos a los PDF versionados en ambas revisiones.
 
 En un directorio temporal instala un ZIP de salida estática con lista permitida y manifiesto SHA-256, altera de forma deliberada el HTML inicial de la candidata y comprueba que la verificación falla. Después recupera los bytes exactos del paquete base y verifica por HTTP local los perfiles, casos, assets JS/CSS y PDF. La prueba recupera una compilación base validada, **no** un artefacto descargado de Pages. No publica, no altera el sitio en vivo y no usa AWS.
+
+### Vistas previas del catálogo
+
+Las imágenes WebP de `public/assets/projects/` son capturas de las demos
+públicas (Service Desk, Community, Real-Time y Detection) o del laboratorio
+público ejecutado en local (Digital Banking). No representan entornos de
+producción ni datos reales. Los textos cortos y los créditos de las capturas se
+mantienen en `src/features/portfolio/content/projectPreviews.ts`.
+
+La publicación sigue en GitHub Pages y no requiere AWS. Para validar en DEV,
+ejecuta lint, typecheck, build y `node scripts/check-export.mjs` con la misma
+subruta del despliegue. Para revertir, revierte el PR y deja que Pages vuelva a
+publicar la rama principal.
