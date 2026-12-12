@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowDown } from 'lucide-react';
 import ProfileNav from '../features/portfolio/components/ProfileNav';
 import { PROFILES, type ProfileId } from '../features/portfolio/content/profiles';
 import { PortfolioLink as Enlace } from '../features/portfolio/model/types';
@@ -32,8 +33,11 @@ export default function AboutSection({ profileId, enlaces, id = "about" }: About
                             {profile.summary}
                         </p>
 
-                        <div className="flex flex-wrap gap-4">
-                            <a href={cvPath} download className="inline-flex items-center border-2 border-border bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-accent hover:text-accent-foreground">
+                        <div className="flex flex-wrap gap-3 sm:gap-4">
+                            <a href="#proyectos" className="inline-flex items-center border-2 border-border bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-accent hover:text-accent-foreground">
+                                Ver proyectos y demos <ArrowDown className="ml-2 size-4" aria-hidden="true" />
+                            </a>
+                            <a href={cvPath} download className="inline-flex items-center border-2 border-border bg-card px-5 py-3 text-sm font-bold text-foreground hover:bg-accent hover:text-accent-foreground">
                                 Descargar CV {profile.label} (PDF)
                             </a>
                             {enlacesValidos.map((enlace, index) => (

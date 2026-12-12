@@ -118,3 +118,27 @@ for (const page of ["index.html", "cloud/index.html", "ciberseguridad/index.html
   assert.match(html, /<link rel="icon" href="(?:\/mi-portafolio)?\/brand\/normal\.svg"/, `Falta el favicon inicial en ${page}`);
 }
 console.log("Portal exportado para las cinco apariencias y favicon inicial verificado.");
+
+const captures = [
+  "secure-service-desk", "developer-community-platform", "real-time-operations-center",
+  "digital-banking-platform", "detection-engineering-lab",
+];
+for (const slug of captures) {
+  const bytes = await artifact(`assets/projects/${slug}.webp`);
+  assert.equal(bytes.subarray(0, 4).toString(), "RIFF", `Captura inválida: ${slug}`);
+  assert.equal(bytes.subarray(8, 12).toString(), "WEBP", `No es WebP: ${slug}`);
+  assert.ok(bytes.length < 120_000, `Captura demasiado pesada: ${slug}`);
+}
+for (const [page, titles] of [
+  ["index.html", ["Secure Service Desk", "Developer Community Platform", "Real-Time Operations Center"]],
+  ["cloud/index.html", ["Secure Service Desk", "Real-Time Operations Center"]],
+  ["ciberseguridad/index.html", ["Secure Service Desk", "Real-Time Operations Center", "Detection Engineering Lab"]],
+]) {
+  const html = (await artifact(page)).toString();
+  const text = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert.match(text, /href="#proyectos"[^>]*>\s*Ver proyectos y demos/);
+  for (const title of titles) assert.ok(text.includes(`aria-label="Probar demo de ${title}"`), `Falta demo de ${title} en ${page}`);
+  assert.ok(!text.includes('aria-label="Probar demo de Digital Banking Platform"'), "Banca no tiene demo alojada");
+  assert.ok(text.includes("Captura del laboratorio local"), "La captura de banca tiene que distinguirse de una demo");
+}
+console.log("Acceso a proyectos, llamadas a probar demos y capturas reales comprobados.");

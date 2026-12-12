@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
-import { projectCaseHref } from "../features/portfolio/content/projectCases";
 import { SlidersHorizontal, X } from "lucide-react";
-import { Card, CardContent } from "./ui/Card";
+import ProjectCard from "./projects/ProjectCard";
 import { TEXTS } from "../features/portfolio/content/copy";
 import { Project, ProjectStatus } from "../features/portfolio/model/types";
 
@@ -29,13 +27,6 @@ const SPECIALTY_OPTIONS = [
   { value: "all", label: "Todas las especialidades" },
   ...SPECIALTIES.map((specialty) => ({ value: specialty, label: specialty })),
 ];
-
-const STATUS_LABELS: Record<ProjectStatus, string> = {
-  completed: "Terminado",
-  "in-development": "En desarrollo",
-  academic: "Académico",
-  "technical-test": "Prueba técnica",
-};
 
 const STATUS_FILTERS: Array<{ value: ProjectStatus | "all"; label: string }> = [
   { value: "all", label: TEXTS.PROJECTS_ALL_FILTER },
@@ -74,125 +65,6 @@ function FilterButton({ active, children, onClick, className = "" }: FilterButto
   );
 }
 
-function DetailList({ title, items }: { title: string; items: string[] }): React.ReactElement {
-  return (
-    <div>
-      <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-secondary">{title}</p>
-      <ul className="list-inside list-disc space-y-1 text-sm leading-6 text-muted-foreground">
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function ProjectCard({ proyecto, index }: { proyecto: Project; index: number }): React.ReactElement {
-  const caseHref = proyecto.featured ? projectCaseHref(proyecto.slug) : null;
-  const projectSpecialties = proyecto.categories.filter((category) => SPECIALTY_SET.has(category));
-
-  return (
-    <Card className="transition duration-300 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[10px_10px_0_rgba(0,0,0,0.24)]">
-      <CardContent className="space-y-6 p-8">
-        <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div className="min-w-0">
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.26em] text-secondary">
-              Proyecto {String(index + 1).padStart(2, "0")}
-            </p>
-            <h3 className="mb-3 text-2xl font-semibold text-foreground">{proyecto.title}</h3>
-          </div>
-          <span className="self-start whitespace-nowrap border border-border bg-background px-2 py-1 text-xs uppercase tracking-[0.14em] text-accent">
-            {STATUS_LABELS[proyecto.status]}
-          </span>
-        </div>
-
-        <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-secondary">Áreas</p>
-          <div className="flex flex-wrap gap-2">
-            {projectSpecialties.map((specialty) => (
-              <span
-                key={specialty}
-                className="border border-border/70 bg-muted/50 px-2 py-1 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted-foreground"
-              >
-                {specialty}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <p className="text-base leading-8 text-muted-foreground">{proyecto.summary}</p>
-
-        <div className="grid gap-4 border-y border-border/50 py-4 text-base md:grid-cols-2">
-          <div>
-            <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-secondary">Stack</p>
-            <p className="text-muted-foreground">{proyecto.stack.join(" · ")}</p>
-          </div>
-          <div>
-            <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-secondary">Arquitectura</p>
-            <p className="text-muted-foreground">{proyecto.architecture ?? "En definición"}</p>
-          </div>
-        </div>
-
-        <details className="group border-b border-border/50 pb-5">
-          <summary className="cursor-pointer list-none text-sm font-bold uppercase tracking-[0.16em] text-primary marker:hidden">
-            <span className="group-open:hidden">Ver detalle técnico +</span>
-            <span className="hidden group-open:inline">Ocultar detalle técnico −</span>
-          </summary>
-          <div className="mt-5 grid gap-6 md:grid-cols-2">
-            <div className="space-y-5">
-              <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-secondary">Problema</p>
-                <p className="text-base leading-8 text-muted-foreground">{proyecto.problem}</p>
-              </div>
-              <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-secondary">Solución</p>
-                <p className="text-base leading-8 text-muted-foreground">{proyecto.solution}</p>
-              </div>
-              {proyecto.patterns && <DetailList title="Patrones" items={proyecto.patterns} />}
-              <DetailList title="Decisiones técnicas" items={proyecto.technicalDecisions} />
-            </div>
-            <div className="space-y-5">
-              <DetailList title="Seguridad" items={proyecto.security} />
-              <DetailList title="Pruebas" items={proyecto.testing} />
-              <DetailList title="CI/CD" items={proyecto.cicd} />
-              {proyecto.limitations?.length > 0 && <DetailList title="Limitaciones" items={proyecto.limitations} />}
-              <DetailList title="Próximos pasos" items={proyecto.nextSteps} />
-            </div>
-          </div>
-        </details>
-
-        <div className="flex flex-wrap gap-3">
-          {caseHref && (
-            <Link href={caseHref} aria-label={`Ver caso de ${proyecto.title}`} className="inline-flex items-center justify-center border-2 border-border bg-background px-5 py-3 text-sm font-bold uppercase tracking-[0.16em] text-primary hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2">
-              Ver caso de estudio
-            </Link>
-          )}
-          {proyecto.repositoryUrl && (
-            <a
-              href={proyecto.repositoryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center border-2 border-border bg-primary px-5 py-3 text-sm font-bold uppercase tracking-[0.16em] text-primary-foreground transition-all duration-300 hover:-translate-x-1 hover:-translate-y-1 hover:bg-accent hover:text-accent-foreground hover:shadow-[6px_6px_0_rgba(0,0,0,0.28)]"
-            >
-              Ver repositorio
-            </a>
-          )}
-          {proyecto.demoUrl && (
-            <a
-              href={proyecto.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center border-2 border-border bg-background px-5 py-3 text-sm font-bold uppercase tracking-[0.16em] text-primary transition-all duration-300 hover:bg-accent hover:text-accent-foreground"
-            >
-              Ver demo
-            </a>
-          )}
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
 function ProjectGroup({ title, proyectos }: { title: string; proyectos: Project[] }): React.ReactElement | null {
   if (proyectos.length === 0) return null;
 
@@ -206,7 +78,7 @@ function ProjectGroup({ title, proyectos }: { title: string; proyectos: Project[
       </div>
       <div className="grid gap-8 xl:grid-cols-2">
         {proyectos.map((proyecto, index) => (
-          <ProjectCard key={proyecto.slug} proyecto={proyecto} index={index} />
+          <ProjectCard key={proyecto.slug} proyecto={proyecto} index={index} specialties={proyecto.categories.filter((category) => SPECIALTY_SET.has(category))} />
         ))}
       </div>
     </div>
@@ -248,11 +120,11 @@ export default function ProjectsSection({ proyectos, id = "proyectos" }: Project
   const selectedStatusLabel = STATUS_FILTERS.find((status) => status.value === statusFilter)?.label ?? "Todos los estados";
 
   return (
-    <section id={id} className="px-4 py-10 md:px-8 md:py-12">
+    <section id={id} className="scroll-mt-20 px-4 py-10 md:px-8 md:py-12">
       <div className="mx-auto max-w-7xl space-y-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
-            <span className="section-label">Work Index</span>
+            <span className="section-label">Portafolio técnico</span>
             <h2 className="title-display mt-4 text-4xl text-primary md:text-6xl">{TEXTS.PROJECTS_TITLE}</h2>
           </div>
           <div className="flex max-w-2xl flex-col items-start gap-3 md:items-end">

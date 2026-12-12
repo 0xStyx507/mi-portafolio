@@ -24,6 +24,7 @@ BRAND_FILES = {
     f"brand/{name}.svg"
     for name in ("normal", "oscuro", "amber-terminal", "cyber-magenta", "averno")
 }
+PROJECT_CAPTURES = {f"assets/projects/{slug}.webp" for slug in CASES}
 CVS = {f"cv/{name}.pdf" for name in ("ciberseguridad", "cloud", "full-stack")}
 ROUTES = ("", "ciberseguridad/", "cloud/", *(f"proyectos/{slug}/" for slug in CASES))
 REQUIRED = PUBLIC_FILES | CVS | {path + "index.html" for path in ROUTES} | {"_not-found/index.html"}
@@ -36,7 +37,7 @@ SITE_PATH = "/mi-portafolio/"
 def allowed(name: str) -> bool:
     parent, _, filename = name.rpartition("/")
     return (
-        name in REQUIRED or name in BRAND_FILES
+        name in REQUIRED or name in BRAND_FILES or name in PROJECT_CAPTURES
         or bool(NEXT_ASSET.fullmatch(name))
         or (parent in PAYLOAD_DIRS and bool(NEXT_PAYLOAD.fullmatch(filename)))
     )
@@ -115,7 +116,7 @@ def http_smoke(stage: Path, manifest: dict[str, str]) -> None:
                 raise ValueError("No se encontraron las referencias JS y CSS publicadas.")
             for url, name in [
                 *((path, path + "index.html") for path in ROUTES),
-                *((path, path) for path in sorted(CVS | static | (BRAND_FILES & manifest.keys()))),
+                *((path, path) for path in sorted(CVS | static | ((BRAND_FILES | PROJECT_CAPTURES) & manifest.keys()))),
             ]:
                 client.request("GET", SITE_PATH + url)
                 response = client.getresponse()
