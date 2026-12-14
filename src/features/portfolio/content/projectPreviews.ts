@@ -14,7 +14,7 @@ const PREVIEWS: Readonly<Partial<Record<string, ProjectPreview>>> = {
   },
   "developer-community-platform": {
     alt: "Foro técnico con conversaciones, temas y respuestas.",
-    tryThis: "Abre un hilo y cambia al rol de participante para responder.",
+    tryThis: "Entra en «Resueltos» y abre el hilo de Flyway para ver la solución aceptada.",
     source: publicDemo,
   },
   "real-time-operations-center": {
