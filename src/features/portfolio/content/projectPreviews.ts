@@ -13,7 +13,7 @@ const PREVIEWS: Readonly<Partial<Record<string, ProjectPreview>>> = {
     source: publicDemo,
   },
   "developer-community-platform": {
-    alt: "Foro técnico con conversaciones, temas y respuestas.",
+    alt: "Hilo de Flyway marcado como resuelto, con la solución aceptada resaltada.",
     tryThis: "Entra en «Resueltos» y abre el hilo de Flyway para ver la solución aceptada.",
     source: publicDemo,
   },
